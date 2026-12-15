@@ -1,0 +1,1296 @@
+{
+  "plan": {
+    "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": {
+      "beam": [
+        "INSPECT.MULTI",
+        "SMALL.INSPECT"
+      ],
+      "steps": {
+        "SMALL.LOCAL": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025494,
+          "tokens": 3159
+        },
+        "SMALL.BROAD": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025494,
+          "tokens": 3159
+        },
+        "SMALL.INSPECT": {
+          "kind": "read_after_edit",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "CLOSE",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025494,
+          "tokens": 3159
+        },
+        "SMALL.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0047222,
+          "tokens": 6245
+        },
+        "SMALL.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0047229,
+          "tokens": 6246
+        },
+        "STANDARD.LOCAL": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025500999999999996,
+          "tokens": 3160
+        },
+        "STANDARD.BROAD": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025500999999999996,
+          "tokens": 3160
+        },
+        "STANDARD.INSPECT": {
+          "kind": "read_after_edit",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0025500999999999996,
+          "tokens": 3160
+        },
+        "STANDARD.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0047229,
+          "tokens": 6246
+        },
+        "STANDARD.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.005137999999999999,
+          "tokens": 6395
+        },
+        "INSPECT.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0035727999999999997,
+          "tokens": 4633
+        },
+        "INSPECT.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0036070999999999994,
+          "tokens": 4646
+        },
+        "INSPECT.ESCALATE": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.017268,
+          "tokens": 4257
+        },
+        "INSPECT.MULTI": {
+          "kind": "failed",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "INSPECT_REPAIR",
+            "RETRY"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.010330599999999999,
+          "tokens": 13726
+        },
+        "INSPECT.INSPECT_CALLERS": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0,
+          "tokens": 0
+        }
+      }
+    },
+    "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": {
+      "beam": [
+        "INSPECT.MULTI",
+        "STANDARD.INSPECT"
+      ],
+      "steps": {
+        "SMALL.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0039823,
+          "tokens": 5179
+        },
+        "SMALL.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.003983,
+          "tokens": 5180
+        },
+        "SMALL.ESCALATE": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.012186,
+          "tokens": 5069
+        },
+        "SMALL.MULTI": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0079443,
+          "tokens": 10323
+        },
+        "SMALL.INSPECT": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.001988,
+          "tokens": 2585
+        },
+        "STANDARD.LOCAL": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0019914999999999998,
+          "tokens": 2587
+        },
+        "STANDARD.BROAD": {
+          "kind": "failed",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0019914999999999998,
+          "tokens": 2587
+        },
+        "STANDARD.INSPECT": {
+          "kind": "read_after_edit",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "CLOSE",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0019914999999999998,
+          "tokens": 2587
+        },
+        "STANDARD.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0040859,
+          "tokens": 5279
+        },
+        "STANDARD.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0040474,
+          "tokens": 5266
+        },
+        "INSPECT.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0032746,
+          "tokens": 4357
+        },
+        "INSPECT.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0032976999999999998,
+          "tokens": 4366
+        },
+        "INSPECT.ESCALATE": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.017366,
+          "tokens": 4230
+        },
+        "INSPECT.MULTI": {
+          "kind": "failed",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "INSPECT_REPAIR",
+            "RETRY"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.009864399999999999,
+          "tokens": 13051
+        },
+        "INSPECT.INSPECT_CALLERS": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0,
+          "tokens": 0
+        }
+      }
+    },
+    "pallets__click.fde47b4b.func_basic__619a980e": {
+      "beam": [
+        "INSPECT.INSPECT_CALLERS",
+        "SMALL.INSPECT"
+      ],
+      "steps": {
+        "SMALL.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0045003,
+          "tokens": 6396
+        },
+        "SMALL.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.004501,
+          "tokens": 6397
+        },
+        "SMALL.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0138936,
+          "tokens": 6102
+        },
+        "SMALL.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0089747,
+          "tokens": 12755
+        },
+        "SMALL.INSPECT": {
+          "kind": "read",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "SMALL",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0022456,
+          "tokens": 3193
+        },
+        "STANDARD.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.004501,
+          "tokens": 6397
+        },
+        "STANDARD.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0045017,
+          "tokens": 6398
+        },
+        "STANDARD.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0139183,
+          "tokens": 6107
+        },
+        "STANDARD.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.008978199999999999,
+          "tokens": 12757
+        },
+        "STANDARD.INSPECT": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0022462999999999997,
+          "tokens": 3194
+        },
+        "INSPECT.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0030989,
+          "tokens": 4409
+        },
+        "INSPECT.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0030996,
+          "tokens": 4410
+        },
+        "INSPECT.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.016204,
+          "tokens": 4045
+        },
+        "INSPECT.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0092617,
+          "tokens": 13180
+        },
+        "INSPECT.INSPECT_CALLERS": {
+          "kind": "read",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "SMALL",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0,
+          "tokens": 0
+        }
+      }
+    },
+    "pallets__click.fde47b4b.combine_file__k328265n": {
+      "beam": [
+        "INSPECT.INSPECT_CALLERS",
+        "SMALL.INSPECT"
+      ],
+      "steps": {
+        "SMALL.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0044877,
+          "tokens": 6378
+        },
+        "SMALL.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0044912,
+          "tokens": 6380
+        },
+        "SMALL.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0138501,
+          "tokens": 6082
+        },
+        "SMALL.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.008949499999999999,
+          "tokens": 12719
+        },
+        "SMALL.INSPECT": {
+          "kind": "read",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "SMALL",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0022421,
+          "tokens": 3185
+        },
+        "STANDARD.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.004485599999999999,
+          "tokens": 6378
+        },
+        "STANDARD.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.004489099999999999,
+          "tokens": 6380
+        },
+        "STANDARD.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.01386,
+          "tokens": 6084
+        },
+        "STANDARD.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.008950199999999998,
+          "tokens": 12720
+        },
+        "STANDARD.INSPECT": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.00224,
+          "tokens": 3185
+        },
+        "INSPECT.SMALL": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0029834,
+          "tokens": 4244
+        },
+        "INSPECT.STANDARD": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.0029841,
+          "tokens": 4245
+        },
+        "INSPECT.ESCALATE": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.015504,
+          "tokens": 3870
+        },
+        "INSPECT.MULTI": {
+          "kind": "rejected",
+          "active": false,
+          "actions": [
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "INSPECT_REPAIR",
+          "cost": 0.008918,
+          "tokens": 12686
+        },
+        "INSPECT.INSPECT_CALLERS": {
+          "kind": "read",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "SMALL",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0,
+          "tokens": 0
+        }
+      }
+    },
+    "msiemens__tinydb.10644a0e.func_basic__hc0dwud7": {
+      "beam": [
+        "SMALL.LOCAL",
+        "STANDARD.INSPECT"
+      ],
+      "steps": {
+        "SMALL.LOCAL": {
+          "kind": "local_pass",
+          "active": true,
+          "actions": [
+            "CLOSE",
+            "STANDARD",
+            "INSPECT_REPAIR"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0024436999999999996,
+          "tokens": 3179
+        },
+        "SMALL.BROAD": {
+          "kind": "accepted",
+          "active": false,
+          "actions": [
+            "KEEP"
+          ],
+          "fixed": "KEEP",
+          "cost": 0.0024436999999999996,
+          "tokens": 3179
+        },
+        "SMALL.INSPECT": {
+          "kind": "read_after_edit",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0024436999999999996,
+          "tokens": 3179
+        },
+        "SMALL.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0046774,
+          "tokens": 6355
+        },
+        "SMALL.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.004678099999999999,
+          "tokens": 6356
+        },
+        "STANDARD.LOCAL": {
+          "kind": "local_pass",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.00245,
+          "tokens": 3182
+        },
+        "STANDARD.BROAD": {
+          "kind": "accepted",
+          "active": false,
+          "actions": [
+            "KEEP"
+          ],
+          "fixed": "KEEP",
+          "cost": 0.00245,
+          "tokens": 3182
+        },
+        "STANDARD.INSPECT": {
+          "kind": "read_after_edit",
+          "active": true,
+          "actions": [
+            "STANDARD",
+            "CLOSE",
+            "ESCALATE"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.00245,
+          "tokens": 3182
+        },
+        "STANDARD.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0046865,
+          "tokens": 6362
+        },
+        "STANDARD.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.00469,
+          "tokens": 6364
+        },
+        "INSPECT.SMALL": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0034565999999999993,
+          "tokens": 4626
+        },
+        "INSPECT.STANDARD": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.0034572999999999995,
+          "tokens": 4627
+        },
+        "INSPECT.ESCALATE": {
+          "kind": "untested",
+          "active": false,
+          "actions": [
+            "CLOSE"
+          ],
+          "fixed": "CLOSE",
+          "cost": 0.016676,
+          "tokens": 4128
+        },
+        "INSPECT.MULTI": {
+          "kind": "accepted",
+          "active": false,
+          "actions": [
+            "KEEP"
+          ],
+          "fixed": "KEEP",
+          "cost": 0.010214399999999998,
+          "tokens": 13788
+        },
+        "INSPECT.INSPECT_CALLERS": {
+          "kind": "read",
+          "active": false,
+          "actions": [
+            "STANDARD"
+          ],
+          "fixed": "STANDARD",
+          "cost": 0.0,
+          "tokens": 0
+        }
+      }
+    }
+  },
+  "choices": {
+    "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": {
+      "chosen": null,
+      "submit": false,
+      "actual": [
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.INSPECT.Z_CLOSE",
+        "SMALL.INSPECT.Z_ESCALATE.BROAD",
+        "INSPECT.MULTI.Z_STANDARD.BROAD",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "INSPECT.MULTI.Z_RETRY.BROAD"
+      ],
+      "fixed": [
+        "SMALL.LOCAL.Z_STANDARD.BROAD",
+        "SMALL.BROAD.Z_STANDARD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.SMALL.Z_CLOSE",
+        "SMALL.STANDARD.Z_CLOSE",
+        "STANDARD.LOCAL.Z_STANDARD.BROAD",
+        "STANDARD.BROAD.Z_STANDARD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI.Z_STANDARD.BROAD",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "all_paths": [
+        "SMALL.LOCAL.Z_STANDARD.BROAD",
+        "SMALL.BROAD.Z_STANDARD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.INSPECT.Z_CLOSE",
+        "SMALL.INSPECT.Z_ESCALATE.BROAD",
+        "SMALL.SMALL.Z_CLOSE",
+        "SMALL.STANDARD.Z_CLOSE",
+        "STANDARD.LOCAL.Z_STANDARD.BROAD",
+        "STANDARD.BROAD.Z_STANDARD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI.Z_STANDARD.BROAD",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "INSPECT.MULTI.Z_RETRY.BROAD",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "approved": []
+    },
+    "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": {
+      "chosen": null,
+      "submit": false,
+      "actual": [
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_CLOSE",
+        "STANDARD.INSPECT.Z_ESCALATE.BROAD",
+        "INSPECT.MULTI.Z_STANDARD",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_RETRY.BROAD"
+      ],
+      "fixed": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.ESCALATE.Z_CLOSE",
+        "SMALL.MULTI.Z_STANDARD.BROAD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.LOCAL.Z_STANDARD.BROAD",
+        "STANDARD.BROAD.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI.Z_STANDARD",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "all_paths": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.ESCALATE.Z_CLOSE",
+        "SMALL.MULTI.Z_STANDARD.BROAD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.LOCAL.Z_STANDARD.BROAD",
+        "STANDARD.BROAD.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_CLOSE",
+        "STANDARD.INSPECT.Z_ESCALATE.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI.Z_STANDARD",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_RETRY.BROAD",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "approved": []
+    },
+    "pallets__click.fde47b4b.func_basic__619a980e": {
+      "chosen": null,
+      "submit": false,
+      "actual": [
+        "SMALL.INSPECT.Z_STANDARD",
+        "SMALL.INSPECT.Z_SMALL",
+        "SMALL.INSPECT.Z_ESCALATE",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD",
+        "INSPECT.INSPECT_CALLERS.Z_SMALL",
+        "INSPECT.INSPECT_CALLERS.Z_ESCALATE.BROAD"
+      ],
+      "fixed": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.INSPECT.Z_STANDARD",
+        "STANDARD.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.INSPECT.Z_STANDARD",
+        "INSPECT.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "all_paths": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.INSPECT.Z_STANDARD",
+        "SMALL.INSPECT.Z_SMALL",
+        "SMALL.INSPECT.Z_ESCALATE",
+        "STANDARD.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.INSPECT.Z_STANDARD",
+        "INSPECT.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD",
+        "INSPECT.INSPECT_CALLERS.Z_SMALL",
+        "INSPECT.INSPECT_CALLERS.Z_ESCALATE.BROAD"
+      ],
+      "approved": []
+    },
+    "pallets__click.fde47b4b.combine_file__k328265n": {
+      "chosen": null,
+      "submit": false,
+      "actual": [
+        "SMALL.INSPECT.Z_STANDARD",
+        "SMALL.INSPECT.Z_SMALL",
+        "SMALL.INSPECT.Z_ESCALATE",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD",
+        "INSPECT.INSPECT_CALLERS.Z_SMALL",
+        "INSPECT.INSPECT_CALLERS.Z_ESCALATE"
+      ],
+      "fixed": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.INSPECT.Z_STANDARD",
+        "STANDARD.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.INSPECT.Z_STANDARD",
+        "INSPECT.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD"
+      ],
+      "all_paths": [
+        "SMALL.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "SMALL.INSPECT.Z_STANDARD",
+        "SMALL.INSPECT.Z_SMALL",
+        "SMALL.INSPECT.Z_ESCALATE",
+        "STANDARD.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "STANDARD.INSPECT.Z_STANDARD",
+        "INSPECT.SMALL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.STANDARD.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.ESCALATE.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD",
+        "INSPECT.INSPECT_CALLERS.Z_SMALL",
+        "INSPECT.INSPECT_CALLERS.Z_ESCALATE"
+      ],
+      "approved": []
+    },
+    "msiemens__tinydb.10644a0e.func_basic__hc0dwud7": {
+      "chosen": "SMALL.BROAD",
+      "submit": true,
+      "actual": [
+        "SMALL.LOCAL.Z_CLOSE",
+        "SMALL.LOCAL.Z_STANDARD.BROAD",
+        "SMALL.LOCAL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.BROAD",
+        "STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_CLOSE",
+        "STANDARD.INSPECT.Z_ESCALATE.BROAD",
+        "INSPECT.MULTI"
+      ],
+      "fixed": [
+        "SMALL.LOCAL.Z_CLOSE",
+        "SMALL.BROAD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.SMALL.Z_CLOSE",
+        "SMALL.STANDARD.Z_CLOSE",
+        "STANDARD.LOCAL.Z_CLOSE",
+        "STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD.BROAD"
+      ],
+      "all_paths": [
+        "SMALL.LOCAL.Z_CLOSE",
+        "SMALL.LOCAL.Z_STANDARD.BROAD",
+        "SMALL.LOCAL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "SMALL.BROAD",
+        "SMALL.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.SMALL.Z_CLOSE",
+        "SMALL.STANDARD.Z_CLOSE",
+        "STANDARD.LOCAL.Z_CLOSE",
+        "STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_CLOSE",
+        "STANDARD.INSPECT.Z_ESCALATE.BROAD",
+        "STANDARD.SMALL.Z_CLOSE",
+        "STANDARD.STANDARD.Z_CLOSE",
+        "INSPECT.SMALL.Z_CLOSE",
+        "INSPECT.STANDARD.Z_CLOSE",
+        "INSPECT.ESCALATE.Z_CLOSE",
+        "INSPECT.MULTI",
+        "INSPECT.INSPECT_CALLERS.Z_STANDARD.BROAD"
+      ],
+      "approved": [
+        "SMALL.BROAD",
+        "SMALL.LOCAL.Z_CLOSE",
+        "STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_CLOSE",
+        "SMALL.LOCAL.Z_STANDARD.BROAD",
+        "STANDARD.INSPECT.Z_STANDARD.BROAD",
+        "SMALL.LOCAL.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+        "INSPECT.MULTI",
+        "STANDARD.INSPECT.Z_ESCALATE.BROAD"
+      ]
+    }
+  },
+  "second": [
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "key": "SMALL",
+      "menu": "edited",
+      "actions": [
+        "LOCAL",
+        "BROAD",
+        "INSPECT",
+        "SMALL",
+        "STANDARD"
+      ],
+      "sha": "eae625a194f93b77dbc00a7924981fd81ecbecdfd6be40caddc795831b0bb589",
+      "tokens": 3159
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "key": "STANDARD",
+      "menu": "edited",
+      "actions": [
+        "LOCAL",
+        "BROAD",
+        "INSPECT",
+        "SMALL",
+        "STANDARD"
+      ],
+      "sha": "eae625a194f93b77dbc00a7924981fd81ecbecdfd6be40caddc795831b0bb589",
+      "tokens": 3160
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "key": "INSPECT",
+      "menu": "inspected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT_CALLERS"
+      ],
+      "sha": "196a839ef7bb4b40ac8a01f6de4439e7a8303948e507803abff06ca12f6e728a",
+      "tokens": 0
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "key": "SMALL",
+      "menu": "rejected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT"
+      ],
+      "sha": "9438d4e20cb32aa3e8e996a5de6db7ac380a57c174f415e9b3a35148d16550de",
+      "tokens": 2585
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "key": "STANDARD",
+      "menu": "edited",
+      "actions": [
+        "LOCAL",
+        "BROAD",
+        "INSPECT",
+        "SMALL",
+        "STANDARD"
+      ],
+      "sha": "fcf4e7edbae241f93d09664bed4c070a8740b569cdfec44684f23f953ea45a88",
+      "tokens": 2587
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "key": "INSPECT",
+      "menu": "inspected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT_CALLERS"
+      ],
+      "sha": "9438d4e20cb32aa3e8e996a5de6db7ac380a57c174f415e9b3a35148d16550de",
+      "tokens": 0
+    },
+    {
+      "id": "pallets__click.fde47b4b.func_basic__619a980e",
+      "key": "SMALL",
+      "menu": "rejected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT"
+      ],
+      "sha": "702346c9f5f1b2ad6ab4e44af4a1ef3373ae22ca9a16cf1637ec16bd819c18aa",
+      "tokens": 3193
+    },
+    {
+      "id": "pallets__click.fde47b4b.func_basic__619a980e",
+      "key": "STANDARD",
+      "menu": "rejected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT"
+      ],
+      "sha": "702346c9f5f1b2ad6ab4e44af4a1ef3373ae22ca9a16cf1637ec16bd819c18aa",
+      "tokens": 3194
+    },
+    {
+      "id": "pallets__click.fde47b4b.func_basic__619a980e",
+      "key": "INSPECT",
+      "menu": "inspected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT_CALLERS"
+      ],
+      "sha": "702346c9f5f1b2ad6ab4e44af4a1ef3373ae22ca9a16cf1637ec16bd819c18aa",
+      "tokens": 0
+    },
+    {
+      "id": "pallets__click.fde47b4b.combine_file__k328265n",
+      "key": "SMALL",
+      "menu": "rejected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT"
+      ],
+      "sha": "93d902a2b2f1b85489e251dda654e1b0a3d7fcab8b8055357b068da334469a5c",
+      "tokens": 3185
+    },
+    {
+      "id": "pallets__click.fde47b4b.combine_file__k328265n",
+      "key": "STANDARD",
+      "menu": "rejected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT"
+      ],
+      "sha": "93d902a2b2f1b85489e251dda654e1b0a3d7fcab8b8055357b068da334469a5c",
+      "tokens": 3185
+    },
+    {
+      "id": "pallets__click.fde47b4b.combine_file__k328265n",
+      "key": "INSPECT",
+      "menu": "inspected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT_CALLERS"
+      ],
+      "sha": "93d902a2b2f1b85489e251dda654e1b0a3d7fcab8b8055357b068da334469a5c",
+      "tokens": 0
+    },
+    {
+      "id": "msiemens__tinydb.10644a0e.func_basic__hc0dwud7",
+      "key": "SMALL",
+      "menu": "edited",
+      "actions": [
+        "LOCAL",
+        "BROAD",
+        "INSPECT",
+        "SMALL",
+        "STANDARD"
+      ],
+      "sha": "de1758b975f66b3252b7d86c109d7765cc8dc53088fe66ea69f35f0c7094c87e",
+      "tokens": 3179
+    },
+    {
+      "id": "msiemens__tinydb.10644a0e.func_basic__hc0dwud7",
+      "key": "STANDARD",
+      "menu": "edited",
+      "actions": [
+        "LOCAL",
+        "BROAD",
+        "INSPECT",
+        "SMALL",
+        "STANDARD"
+      ],
+      "sha": "20b87c5c2682b66d54c9b504a405f391c854b150897bd1fa76da6b1069fd99be",
+      "tokens": 3182
+    },
+    {
+      "id": "msiemens__tinydb.10644a0e.func_basic__hc0dwud7",
+      "key": "INSPECT",
+      "menu": "inspected",
+      "actions": [
+        "SMALL",
+        "STANDARD",
+        "ESCALATE",
+        "MULTI",
+        "INSPECT_CALLERS"
+      ],
+      "sha": "f82c2dafdfaae13b4cf5043d78ed3fe20661bce5e0765f69fdf4eb4160ff3c8c",
+      "tokens": 0
+    }
+  ]
+}

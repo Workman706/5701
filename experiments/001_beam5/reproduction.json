@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "versions": 42,
+    "public_tests": 41,
+    "public_mismatches": 1,
+    "full_runs": 84,
+    "full_mismatched_versions": 0
+  },
+  "differences": [
+    {
+      "task": "pallets__click.fde47b4b.combine_file__k328265n",
+      "sha": "8c22a08c6dd1311d49e801011cb769f30339e461608d24dfa4941c17a3e12a8b",
+      "public": [
+        {
+          "kind": "BROAD",
+          "match": false,
+          "failures": 184
+        }
+      ],
+      "full": [
+        {
+          "ok": false,
+          "abnormal": false,
+          "regression": true
+        },
+        {
+          "ok": false,
+          "abnormal": false,
+          "regression": true
+        }
+      ],
+      "full_match": true
+    }
+  ],
+  "public_followups": [
+    {
+      "n": 184,
+      "exit": 1,
+      "complete": true,
+      "fewer": [
+        "tests/test_utils.py::test_echo_via_pager[test5]",
+        "tests/test_utils.py::test_echo_via_pager[test6]"
+      ],
+      "extra": []
+    },
+    {
+      "n": 184,
+      "exit": 1,
+      "complete": true,
+      "fewer": [
+        "tests/test_utils.py::test_echo_via_pager[test5]",
+        "tests/test_utils.py::test_echo_via_pager[test6]"
+      ],
+      "extra": []
+    },
+    {
+      "n": 184,
+      "exit": 1,
+      "complete": true,
+      "fewer": [
+        "tests/test_utils.py::test_echo_via_pager[test5]",
+        "tests/test_utils.py::test_echo_via_pager[test6]"
+      ],
+      "extra": []
+    }
+  ]
+}

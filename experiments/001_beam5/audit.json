@@ -1,0 +1,360 @@
+{
+  "requests": {
+    "first": {
+      "count": 10,
+      "unique": 10,
+      "cny": 0.0229467,
+      "applied": 5,
+      "empty": 5
+    },
+    "second": {
+      "count": 70,
+      "unique": 56,
+      "cny": 0.2982209,
+      "empty": 48,
+      "applied": 22
+    },
+    "closure": {
+      "count": 41,
+      "unique": 14,
+      "cny": 0.1210741,
+      "rejected": 2,
+      "empty": 32,
+      "applied": 7
+    },
+    "third": {
+      "count": 26,
+      "unique": 26,
+      "cny": 0.1742167,
+      "empty": 17,
+      "applied": 8,
+      "rejected": 1
+    }
+  },
+  "distinct_requests": 103,
+  "tasks": {
+    "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": {
+      "first": {
+        "versions": 1,
+        "n_patches": 2,
+        "applied": 2,
+        "edits": 2
+      },
+      "second": {
+        "versions": 5,
+        "n_patches": 14,
+        "applied": 4,
+        "edits": 8
+      },
+      "active": [
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "CLOSE",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        },
+        {
+          "arm": "INSPECT_REPAIR",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        },
+        {
+          "arm": "RETRY",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        }
+      ]
+    },
+    "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": {
+      "first": {
+        "versions": 1,
+        "n_patches": 1,
+        "applied": 1,
+        "edits": 2
+      },
+      "second": {
+        "versions": 7,
+        "n_patches": 11,
+        "applied": 8,
+        "edits": 10
+      },
+      "active": [
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        },
+        {
+          "arm": "CLOSE",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": true,
+          "changed": true,
+          "correct": false
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "INSPECT_REPAIR",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "RETRY",
+          "prior_code": true,
+          "changed": false,
+          "correct": false
+        }
+      ]
+    },
+    "pallets__click.fde47b4b.func_basic__619a980e": {
+      "first": {
+        "versions": 0,
+        "n_patches": 0,
+        "applied": 0,
+        "edits": 2
+      },
+      "second": {
+        "versions": 0,
+        "n_patches": 0,
+        "applied": 0,
+        "edits": 12
+      },
+      "active": [
+        {
+          "arm": "STANDARD",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "SMALL",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "SMALL",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": false,
+          "changed": true,
+          "correct": false
+        }
+      ]
+    },
+    "pallets__click.fde47b4b.combine_file__k328265n": {
+      "first": {
+        "versions": 0,
+        "n_patches": 0,
+        "applied": 0,
+        "edits": 2
+      },
+      "second": {
+        "versions": 0,
+        "n_patches": 0,
+        "applied": 0,
+        "edits": 12
+      },
+      "active": [
+        {
+          "arm": "STANDARD",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "SMALL",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "SMALL",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": false,
+          "changed": false,
+          "correct": false
+        }
+      ]
+    },
+    "msiemens__tinydb.10644a0e.func_basic__hc0dwud7": {
+      "first": {
+        "versions": 2,
+        "n_patches": 2,
+        "applied": 2,
+        "edits": 2
+      },
+      "second": {
+        "versions": 3,
+        "n_patches": 14,
+        "applied": 4,
+        "edits": 8
+      },
+      "active": [
+        {
+          "arm": "CLOSE",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        },
+        {
+          "arm": "INSPECT_REPAIR",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        },
+        {
+          "arm": "STANDARD",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        },
+        {
+          "arm": "CLOSE",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        },
+        {
+          "arm": "ESCALATE",
+          "prior_code": true,
+          "changed": false,
+          "correct": true
+        }
+      ]
+    }
+  },
+  "late": [
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "v": "O",
+      "valid_new": 3,
+      "different_new": 2,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0099071
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "v": "P",
+      "valid_new": 2,
+      "different_new": 2,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0094801
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "v": "R",
+      "valid_new": 3,
+      "different_new": 2,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0099267
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "v": "O",
+      "valid_new": 0,
+      "different_new": 0,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0093065
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "v": "P",
+      "valid_new": 0,
+      "different_new": 0,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0096971
+    },
+    {
+      "id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "v": "R",
+      "valid_new": 0,
+      "different_new": 0,
+      "improve": 0,
+      "success": 0,
+      "cny": 0.0093065
+    }
+  ],
+  "multi_stats": {
+    "group_count": 10,
+    "has_change": 3,
+    "two_ast": 1,
+    "mixed": 0
+  },
+  "blind_active": 2
+}

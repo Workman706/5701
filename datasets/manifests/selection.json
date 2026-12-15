@@ -1,0 +1,48 @@
+{
+  "tasks": [
+    {
+      "instance_id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "repo": "swesmith/andialbrecht__sqlparse.e57923b3",
+      "group_id": "g_854c015a3b745a78",
+      "split": "train",
+      "repository_short": "sqlparse"
+    },
+    {
+      "instance_id": "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "repo": "swesmith/andialbrecht__sqlparse.e57923b3",
+      "group_id": "g_bc29870c7265110b",
+      "split": "train",
+      "repository_short": "sqlparse"
+    },
+    {
+      "instance_id": "pallets__click.fde47b4b.func_basic__619a980e",
+      "repo": "swesmith/pallets__click.fde47b4b",
+      "group_id": "g_a404b4d55adb8e2e",
+      "split": "train",
+      "repository_short": "click"
+    },
+    {
+      "instance_id": "pallets__click.fde47b4b.combine_file__k328265n",
+      "repo": "swesmith/pallets__click.fde47b4b",
+      "group_id": "g_2f1c98b746d7ec18",
+      "split": "train",
+      "repository_short": "click"
+    },
+    {
+      "instance_id": "msiemens__tinydb.10644a0e.func_basic__hc0dwud7",
+      "repo": "swesmith/msiemens__tinydb.10644a0e",
+      "group_id": "g_d70f2ad0026087eb",
+      "split": "train",
+      "repository_short": "tinydb"
+    }
+  ],
+  "waves": {
+    "pilot": [
+      "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw",
+      "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x",
+      "pallets__click.fde47b4b.func_basic__619a980e",
+      "pallets__click.fde47b4b.combine_file__k328265n",
+      "msiemens__tinydb.10644a0e.func_basic__hc0dwud7"
+    ]
+  }
+}

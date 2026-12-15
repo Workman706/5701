@@ -1,0 +1,12 @@
+{
+ "pilot":"5 distinct train-only tasks. Three independent first actions. All five second actions on each parent. Keep all public acceptances as terminal candidates. Select two open nodes per task by public observations for round 3. Extra fixed closures of other branches are for diagnostics only.",
+ "first":["SMALL","STANDARD","INSPECT"],
+ "edited":["LOCAL","BROAD","INSPECT","SMALL","STANDARD"],
+ "inspected":["SMALL","STANDARD","ESCALATE","MULTI","INSPECT_CALLERS"],
+ "rejected":["SMALL","STANDARD","ESCALATE","MULTI","INSPECT"],
+ "third":"Prioritize one observed failing patch and one distinct untested or evidence-rich state. End on accepted patches; final public test of the current patch as stop control and 2 state-dependent active alternatives per expanded node. Unexpanded open states get a common fixed closing policy for supervision only. Only public information is used for selection.",
+ "models":"Qwen3-Coder-30B-A3B-Instruct and DeepSeek V3.2 non-thinking. Same evidence and numbered line edit schema. MULTI uses 3 independent Qwen completions with different roles and public selection. Inspect is deterministic source and public test reading, not repair.",
+ "verify":"Generate an issue-only check before the search, qualify twice on the initial faulty version. Secondary audit only, not a veto.",
+ "limits":"Counterfactual branches inherit their path budget. Full training search costs are also charged on a single shared meter. All final grades isolated until selection is frozen.",
+ "campaign_limit":50.0,"prior_cny":24.2108,"global_cny":25.7891,"max_call_tokens":8192,"max_tokens":32768,"max_seconds":1800,"max_nonstop_actions":8,"max_output":1536
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "state_id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw/INSPECT.MULTI",
+    "action": "STANDARD",
+    "after": {
+      "node": "INSPECT.MULTI.Z_STANDARD.BROAD",
+      "source": "adce81a8075866f42c637906f4c8c968681bf355662a13c5d39df672c4d3b7fc",
+      "status": "red",
+      "error": "",
+      "n_files": 1,
+      "lines": 8,
+      "test": "BROAD",
+      "n_fail": 2
+    },
+    "source_changed": true,
+    "ast_changed": true,
+    "after_resolved": false,
+    "after_uncertain": false,
+    "immediate_cny": 0.0032998,
+    "immediate_tokens": 4204,
+    "immediate_tests": 1,
+    "continuation": [],
+    "terminal": "INSPECT.MULTI.Z_STANDARD.BROAD",
+    "y": {
+      "submit": false,
+      "correct": false,
+      "wrong": false,
+      "resolved": false,
+      "regression": false,
+      "uncertain": false,
+      "probe": null
+    },
+    "total_cny": 0.0032998,
+    "total_tokens": 4204,
+    "total_tests": 1
+  },
+  {
+    "state_id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw/INSPECT.MULTI",
+    "action": "INSPECT_REPAIR",
+    "after": {
+      "node": "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+      "source": "adce81a8075866f42c637906f4c8c968681bf355662a13c5d39df672c4d3b7fc",
+      "status": "red",
+      "error": "",
+      "n_files": 1,
+      "lines": 8,
+      "test": "BROAD",
+      "n_fail": 2
+    },
+    "source_changed": true,
+    "ast_changed": true,
+    "after_resolved": false,
+    "after_uncertain": false,
+    "immediate_cny": 0.0034517,
+    "immediate_tokens": 4421,
+    "immediate_tests": 1,
+    "continuation": [],
+    "terminal": "INSPECT.MULTI.Z_INSPECT_REPAIR_READ.Z_INSPECT_REPAIR.BROAD",
+    "y": {
+      "submit": false,
+      "correct": false,
+      "wrong": false,
+      "resolved": false,
+      "regression": false,
+      "uncertain": false,
+      "probe": null
+    },
+    "total_cny": 0.0034517,
+    "total_tokens": 4421,
+    "total_tests": 1
+  },
+  {
+    "state_id": "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw/INSPECT.MULTI",
+    "action": "RETRY",
+    "after": {
+      "node": "INSPECT.MULTI.Z_RETRY.BROAD",
+      "source": "eae625a194f93b77dbc00a7924981fd81ecbecdfd6be40caddc795831b0bb589",
+      "status": "red",
+      "error": "",
+      "n_files": 1,
+      "lines": 1,
+      "test": "BROAD",
+      "n_fail": 2
+    },
+    "source_changed": true,
+    "ast_changed": true,
+    "after_resolved": false,
+    "after_uncertain": false,
+    "immediate_cny": 0.0031556,
+    "immediate_tokens": 4025,
+    "immediate_tests": 1,
+    "continuation": [],
+    "terminal": "INSPECT.MULTI.Z_RETRY.BROAD",
+    "y": {
+      "submit": false,
+      "correct": false,
+      "wrong": false,
+      "resolved": false,
+      "regression": false,
+      "uncertain": false,
+      "probe": null
+    },
+    "total_cny": 0.0031556,
+    "total_tokens": 4025,
+    "total_tests": 1
+  }
+]

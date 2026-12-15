@@ -1,0 +1,5 @@
+{
+  "STANDARD": "Read the first public failure and trace where the actual value or exception first diverges. Audit the applied patch. Remove its ineffective or repeated operations and correct the broken step directly on the current source. Do not stack another workaround on the failed edit.",
+  "INSPECT_REPAIR": "Use the additional public examples and working sibling code as a reference. Identify the contract the failing path lost. Reconstruct that behavior at the correct scope, including any missing implementation. Verify mentally that execution reaches it before the observed error. Replace conflicting prior edits. Do not suppress exceptions or hard-code tests.",
+  "RETRY": "The previous patch failed. Treat its location and mechanism as suspect. Restart on the original source below. Trace the first ordinary and failing examples to find a different broken assumption. Restore the owning implementation or caller contract. Do not repeat the previous edit or mask errors."
+}

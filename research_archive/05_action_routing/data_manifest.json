@@ -1,0 +1,44 @@
+[
+  {
+    "source": "5701_routing_2026-12-14/README.md",
+    "original_sha256": "ea84553f2661ea9fe9dd7622db7063979e730e1e8de9f42b64cd3b808359eb24",
+    "archived": "routing.md",
+    "sha256": "02a89be7610c66810b4e2a2554ef23fc8c760331a60bcdf01215e0c0d1a6f4a9"
+  },
+  {
+    "source": "5701_routing_2026-12-14/METHOD.md",
+    "original_sha256": "2db8cdd2f0b84697a6eea64540edbced46f9f67903afe2eda66c13ccc2d99951",
+    "archived": "routing_method.md",
+    "sha256": "e7d8ee97f0a5ac65d8164c833f0652c5188b2936f4dd6704a7875a252ae06cf6"
+  },
+  {
+    "source": "5701_targeted_2026-12-14/README.md",
+    "original_sha256": "a4f051d20f03584bc13cc5211a35e23d96b119ce28dc38b05564af6f1a0d3231",
+    "archived": "targeted.md",
+    "sha256": "96e2578c33b192172b7ee890b6a2fbfcac372a1fbe0c0fabcd3ae08ed7f73cca"
+  },
+  {
+    "source": "5701_targeted_2026-12-14/METHOD.md",
+    "original_sha256": "fc630c7b8abefea90425ea7bb8019272bcfdcde1d97876b3fcc963070537652d",
+    "archived": "targeted_method.md",
+    "sha256": "856798e71942444441772e5d0367d95f6a5c02faeeef0391789c3c05e493ec76"
+  },
+  {
+    "source": "5701_matched_2026-12-14/README.md",
+    "original_sha256": "ef1666636fc014dcd1584c14085740bf32b12055aa72ed4a52ac0bf8abf2cb8e",
+    "archived": "matched.md",
+    "sha256": "6df4d1f7d7e95e9553a648d89b0f657ca36440231e7cd9c1af8380a7b4b755ed"
+  },
+  {
+    "source": "5701_matched_2026-12-14/METHOD.md",
+    "original_sha256": "31d37e0e9f1bdc24cb578023ec4de368b571a1b6f86a9b11c5764db6e4a124ca",
+    "archived": "matched_method.md",
+    "sha256": "9a73b7eef79dbd20f9a50ebeb9c6f85f3f1cc375ecfe9146164e5c5bc6267d76"
+  },
+  {
+    "source": "5701_matched_2026-12-14/cases.csv",
+    "original_sha256": "0e0b2279ca609d3b593a235c4d4252d9aec700c4809775f8f9571d5983ff3e03",
+    "archived": "matched_cases.csv",
+    "sha256": "0e0b2279ca609d3b593a235c4d4252d9aec700c4809775f8f9571d5983ff3e03"
+  }
+]

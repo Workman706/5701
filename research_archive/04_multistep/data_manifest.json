@@ -1,0 +1,26 @@
+[
+  {
+    "source": "5701_sparse_rollout_2026-12-13/README.md",
+    "original_sha256": "fbeeadcfc64fd1479ee2124dd5d635a12aaf67a63db27da6ee69bc273d1a0d58",
+    "archived": "sparse_rollout.md",
+    "sha256": "75a61d343995561307e8fd26a7d5f211a94432beb2d0aaf8a105964331db36da"
+  },
+  {
+    "source": "5701_verify_2026-12-13/README.md",
+    "original_sha256": "41ef20ea3701ff6dfbc83eb2c0df83cb2a49e24c7002d34ca1395793f5df18e8",
+    "archived": "verify.md",
+    "sha256": "dddf10a225e6e8d86ce499c8c70e4c579bbc935187222c4875baa57701a542de"
+  },
+  {
+    "source": "5701_stop_2026-12-13/README.md",
+    "original_sha256": "47576b846256344075424b3fa73c250bbf1b5804f2ae2a4228c1ecf48fbb7fef",
+    "archived": "stop.md",
+    "sha256": "a69d5cd7902c7a372188911008f2c26ab66b8c53bf0533606ef2d6f8dad38007"
+  },
+  {
+    "source": "5701_iterate_2026-12-14/README.md",
+    "original_sha256": "a0bb97fe9aafef91125dcb4da80d68c487e4a472289ba20b79ee5396b6e9e5ec",
+    "archived": "iterate.md",
+    "sha256": "b6678777677c2c6436b8dedd3e82ad49fa1f87e69ffdb089adb7473d8aea2a62"
+  }
+]

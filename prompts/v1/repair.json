@@ -1,0 +1,8 @@
+{
+  "SMALL": "Repair the main symptom with one local change. Use one continuous range inside a single function or local block, up to 12 old and 12 new lines. At most one edit.",
+  "STANDARD": "Resolve the complete reported issue. Coordinate changes to the implementation and related functions as needed. Trace a reported input to the first broken operation. Check callers and other affected paths. Up to three product files.",
+  "RETRY": "Start a different repair plan from the original faulty code. Use earlier public feedback as clues. Avoid repeating the failed approach. Restore the intended contract. Up to three product files.",
+  "A": "Independently fix the root cause of the main symptom with the smallest effective expression or statement change.",
+  "B": "Independently restore the complete return, exception and boundary contracts implicated in the report. Check the behavior for an ordinary input and a boundary case.",
+  "C": "Independently repair caller and callee compatibility. Trace parameter forwarding, ordering and state updates at the interface of the affected functions."
+}

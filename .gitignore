@@ -1,0 +1,14 @@
+/local/
+.env
+.env.*
+!.env.example
+.venv/
+*.py[cod]
+__pycache__/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.key
+*.pem

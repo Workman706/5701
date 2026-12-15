@@ -1,0 +1,32 @@
+[
+  {
+    "source": "5701_actions_2026-12-15/README.md",
+    "original_sha256": "3522d65cfee2ccd036d1fd60468a2072638040f6b855450ac58f28987c96e21a",
+    "archived": "actions.md",
+    "sha256": "a307e5e39ed223810ee2ae50c00dc76761d70920a8137ef11fe8dad462b5ed40"
+  },
+  {
+    "source": "5701_actions_2026-12-15/METHOD.md",
+    "original_sha256": "05449b6670e244722cffd6d0a06dc0c8534f099e52f47c6ccf3cbecaee151936",
+    "archived": "actions_method.md",
+    "sha256": "d9ef52553f266c4c5856aa1cc9c432a05278b800744851d6d2e78153758e6461"
+  },
+  {
+    "source": "5701_actions_2026-12-15/cases.csv",
+    "original_sha256": "a4ce68a8419efef44f7f2857cb33ef2b884b9725a49dd6aa18026917c6fd5b1a",
+    "archived": "actions_cases.csv",
+    "sha256": "a4ce68a8419efef44f7f2857cb33ef2b884b9725a49dd6aa18026917c6fd5b1a"
+  },
+  {
+    "source": "5701_actions_2026-12-15/policy_cases.csv",
+    "original_sha256": "8d1ce5639c7444962b46f6771ba99df486aa8e47bab41b79f0ca58e38eda7fb1",
+    "archived": "actions_policy_cases.csv",
+    "sha256": "8d1ce5639c7444962b46f6771ba99df486aa8e47bab41b79f0ca58e38eda7fb1"
+  },
+  {
+    "source": "5701_controller_plan_2026-12-15/README.md",
+    "original_sha256": "9561d111784010921e34d400cbecd62ce6a7c15f6026f6ec22cb098d51a8c93c",
+    "archived": "controller_plan.md",
+    "sha256": "929083a1912cf42821e4bb557f219812fe522130dc70b55624b0c69a0f8e5fc1"
+  }
+]

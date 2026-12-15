@@ -1,0 +1,35 @@
+{
+  "first": [
+    "SMALL",
+    "STANDARD",
+    "INSPECT"
+  ],
+  "edited": [
+    "LOCAL",
+    "BROAD",
+    "INSPECT",
+    "SMALL",
+    "STANDARD"
+  ],
+  "inspected": [
+    "SMALL",
+    "STANDARD",
+    "ESCALATE",
+    "MULTI",
+    "INSPECT_CALLERS"
+  ],
+  "rejected": [
+    "SMALL",
+    "STANDARD",
+    "ESCALATE",
+    "MULTI",
+    "INSPECT"
+  ],
+  "width": 2,
+  "prompts": "v1",
+  "fixed_second": {
+    "edited": "BROAD",
+    "inspected": "STANDARD",
+    "rejected": "INSPECT"
+  }
+}

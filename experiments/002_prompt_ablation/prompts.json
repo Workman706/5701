@@ -1,0 +1,22 @@
+[
+  {
+    "SMALL": "Repair the main symptom with one local change. Use one continuous range inside a single function or local block, up to 12 old and 12 new lines. At most one edit.",
+    "STANDARD": "Resolve the complete reported issue. Coordinate changes to the implementation and related functions as needed. Trace a reported input to the first broken operation. Check callers and other affected paths. Up to three product files.",
+    "RETRY": "Start a different repair plan from the original faulty code. Use earlier public feedback as clues. Avoid repeating the failed approach. Restore the intended contract. Up to three product files.",
+    "A": "Independently fix the root cause of the main symptom with the smallest effective expression or statement change.",
+    "B": "Independently restore the complete return, exception and boundary contracts implicated in the report. Check the behavior for an ordinary input and a boundary case.",
+    "C": "Independently repair caller and callee compatibility. Trace parameter forwarding, ordering and state updates at the interface of the affected functions."
+  },
+  {
+    "SMALL": "Find the single faulty decision behind the first concrete symptom. Change its predicate, operand, return value or nearest fallback in place. One continuous edit of at most 12 old and 12 new lines inside one block. Preserve interfaces. Leave independent secondary defects alone.",
+    "STANDARD": "Trace all reported cases from input to output. Fix the shared cause and any remaining broken branch, covering normal and boundary behavior. Preserve unaffected cases. Up to three product files.",
+    "A": "Surgically correct the first faulty expression or call in place. Change one statement. Keep the surrounding algorithm, interfaces and other execution paths intact. Do not add helpers.",
+    "B": "Separate the exceptional or missing case explicitly in the owning function. Use existing primitives for the general case. Preserve the full contract without masking errors.",
+    "C": "Fix delegation or state flow at a caller-helper boundary. Reuse a working sibling implementation when possible. Without evidence of a boundary defect return empty edits."
+  },
+  {
+    "STANDARD": "Read the first public failure and trace where the actual value or exception first diverges. Audit the applied patch. Remove its ineffective or repeated operations and correct the broken step directly on the current source. Do not stack another workaround on the failed edit.",
+    "INSPECT_REPAIR": "Use the additional public examples and working sibling code as a reference. Identify the contract the failing path lost. Reconstruct that behavior at the correct scope, including any missing implementation. Verify mentally that execution reaches it before the observed error. Replace conflicting prior edits. Do not suppress exceptions or hard-code tests.",
+    "RETRY": "The previous patch failed. Treat its location and mechanism as suspect. Restart on the original source below. Trace the first ordinary and failing examples to find a different broken assumption. Restore the owning implementation or caller contract. Do not repeat the previous edit or mask errors."
+  }
+]

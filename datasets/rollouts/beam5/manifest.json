@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "counts": {
+    "tasks": 5,
+    "trajectories": 473,
+    "patches": 42,
+    "public_tests": 41,
+    "model_calls": 268,
+    "requests": 176,
+    "endpoints": 95,
+    "grades": 42,
+    "blind": 5
+  },
+  "unknown_cny": 0.0048852999999999995,
+  "original_seals": {
+    "sealed": "983de52dc355f9a72ad6f08eb02b67b1789779f96da0990a0602623ed027bdd9",
+    "round3_seal": "fa37e14c1e48a8298b2ea6ef162e74225eca02faf7df44994812438ef793578e",
+    "variants_bundle": "eaa0a81e11d18511d4a65c46ae5f2524952b112339b342740d8c1b8e9585134d",
+    "variants_seal": "43b147ce9b28f091e8e60a3a43e1144307654eb1483d12fce20e7e8623e41998",
+    "extra_bundle": "d64e6f7ef06527b15003737f8619fefcf8bb0b05a2e37ae288f1e03bf9f25941",
+    "extra_seal": "8836af1928245cc260ff2e72e70da080b22076e0c73e4330e76aac4274aba66e",
+    "extra_grade": "752720ab01d997b8054b1929c70468159f0631f1994217f11ba4b28ab2acf427"
+  },
+  "hashes": {
+    "blind.jsonl": "273d8fd96f76eaacf10fb7e24c24deb3602d0138c70e5b8177a43015ac326f85",
+    "endpoints.jsonl": "b308655b4e383df11b87a9f1acf947c2180d3fee1ffc46ad2393c565742e9c7b",
+    "extra_decisions.json": "51feaae86c649bd770ddf778ffb1b9cdf3cf443b5cb5b3bf4749af8f4513a266",
+    "grades.jsonl": "0fa25e36bd39f1639df57bd26556203ecd7665450223502f1aa2363effe5284a",
+    "late_decisions.json": "1e707b7f48159e733bac7d08ebfc65058886c1ee59cfee9ae4d9f26a26aeecbf",
+    "model_calls.jsonl": "52c1b04c881f87d20874cde4654bcc71064e94268ba5c7faeb9d106b50ab8871",
+    "patches.jsonl": "3ebc427870443a2798415500d98bbae1afd554c9e5cc43f8b9bccb3f44ba24ea",
+    "public_tests.jsonl": "9beceacc79ada255656f5dd1eef4a467d13ba639fabfaf72bac53e69128b7f0b",
+    "requests.jsonl": "8bebcc02c80b46d13282a665a9d98fa2bf1b952d2b4bd5400e6fddff4fed47e9",
+    "tasks.jsonl": "8ea64e0111775111f71db89fc2368e8aa1c508863a4e288061ae6df5edc6bc64",
+    "trajectories.jsonl": "36c7e5ca84dbdb73365dc3c1e384b42d55dc92d204ce19e8b31604f2740b14e5",
+    "variants_decisions.json": "5b8bb8adce4928378bbfa24ff6dbf33c05b39fc029d25683b7e085d7a8222c5e"
+  }
+}

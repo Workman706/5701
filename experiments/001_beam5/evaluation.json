@@ -1,0 +1,40 @@
+{
+  "versions": 42,
+  "tests": 84,
+  "passed": 3,
+  "unstable": 0,
+  "abnormal": 0,
+  "regression": 3,
+  "probe_summary": [
+    {
+      "accepted": null,
+      "full": false,
+      "n": 18
+    },
+    {
+      "accepted": null,
+      "full": true,
+      "n": 0
+    },
+    {
+      "accepted": false,
+      "full": false,
+      "n": 19
+    },
+    {
+      "accepted": false,
+      "full": true,
+      "n": 0
+    },
+    {
+      "accepted": true,
+      "full": false,
+      "n": 2
+    },
+    {
+      "accepted": true,
+      "full": true,
+      "n": 3
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "source": "5701_multistep_2026-12-12/README.md",
+    "original_sha256": "0449f9262a9027ccbedeb685036f1f1738769eee6212592c2c119f4d6c8479ab",
+    "archived": "multistep.md",
+    "sha256": "cfa782b7678da4e3686e27d3a20bf2b9793618b98ec14caa10363337936116df"
+  },
+  {
+    "source": "rollout_api_budget_2026-12-08/budget_comparison.csv",
+    "original_sha256": "36e63365e0d6bc25e3989493eb4ed48e68e0fecc7aaa2d844d206f79fe93fab6",
+    "archived": "budget_comparison.csv",
+    "sha256": "36e63365e0d6bc25e3989493eb4ed48e68e0fecc7aaa2d844d206f79fe93fab6"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "prompt": "Prioritize the earliest public failure over the report. Locate the first operation that fails, including evaluation before a call. Check for missing definitions, broken overload implementations and repeated decorators. Restore the owning implementation at its proper scope, following working neighbors. Replace ineffective earlier edits instead of adding wrappers, duplicate statements or exception suppression. Preserve independent valid changes. Up to three product files.",
+  "summary": [
+    {
+      "model": "qwen",
+      "v": "O",
+      "ast": 2,
+      "improves": 0,
+      "correct": 0,
+      "cost": 0.0186004
+    },
+    {
+      "model": "qwen",
+      "v": "F",
+      "ast": 2,
+      "improves": 0,
+      "correct": 0,
+      "cost": 0.018424
+    },
+    {
+      "model": "v32",
+      "v": "O",
+      "ast": 3,
+      "improves": 0,
+      "correct": 0,
+      "cost": 0.097662
+    },
+    {
+      "model": "v32",
+      "v": "F",
+      "ast": 2,
+      "improves": 0,
+      "correct": 0,
+      "cost": 0.09738
+    }
+  ],
+  "by_task": {
+    "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": {
+      "before": 7,
+      "outcomes": {
+        "qwenO": [
+          "no_change",
+          "no_change"
+        ],
+        "qwenF": [
+          "no_change",
+          "no_change"
+        ],
+        "v32O": [
+          7,
+          7
+        ],
+        "v32F": [
+          7,
+          7
+        ]
+      },
+      "correct": 0
+    },
+    "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": {
+      "before": 2,
+      "outcomes": {
+        "qwenO": [
+          null,
+          null
+        ],
+        "qwenF": [
+          2,
+          2
+        ],
+        "v32O": [
+          "unexpected indent (grouping.py, line 378)",
+          2
+        ],
+        "v32F": [
+          "expected an indented block after function definition on line 239 (grouping.py, line 240)",
+          "expected an indented block after function definition on line 239 (grouping.py, line 240)"
+        ]
+      },
+      "correct": 0
+    },
+    "pallets__click.fde47b4b.combine_file__k328265n": {
+      "before": 186,
+      "outcomes": {
+        "qwenO": [
+          "no_change",
+          "edit_includes_unshown_source"
+        ],
+        "qwenF": [
+          "edit_includes_unshown_source",
+          "no_change"
+        ],
+        "v32O": [
+          "no_change",
+          "no_change"
+        ],
+        "v32F": [
+          "edit_includes_unshown_source",
+          "no_change"
+        ]
+      },
+      "correct": 0
+    }
+  },
+  "unique_versions": 11,
+  "all_unique_versions": 42,
+  "uncertain": 0
+}

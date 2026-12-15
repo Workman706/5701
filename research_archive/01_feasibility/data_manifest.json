@@ -1,0 +1,20 @@
+[
+  {
+    "source": "proposal/AIMS5701_Proposal_One_Page_ZH.md",
+    "original_sha256": "d0a21573670416ae3f388d5a71ec246a85a14d11884b72db7eedecc7abd8025c",
+    "archived": "proposal.md",
+    "sha256": "1467af933dabb46e9717b71f8c178142a2e6e9701a79acf7366dd3354d8931d5"
+  },
+  {
+    "source": "5701/EXPERIMENT_PROTOCOL_ZH.md",
+    "original_sha256": "f22f9f7a6dab6fdfeb3190507ec4e45803b82db65f20a33a14d8fa3b0c3d29bf",
+    "archived": "original_protocol.md",
+    "sha256": "c799b6f2a389fcb833e4d8e5ddecb548afc26b571a9cc96e6ce95e3c6cc9b8cf"
+  },
+  {
+    "source": "feasibility/FEASIBILITY_REPORT_ZH.md",
+    "original_sha256": "64db7f99a48dae1ea28500b0e616dc5de6e7d576c496008400f72cd31a14d22c",
+    "archived": "feasibility.md",
+    "sha256": "0bc70fed5d88a46dbdb939b87ded8b8e85902568bf9c43fc8a660b53cd52eae1"
+  }
+]

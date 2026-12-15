@@ -1,0 +1,122 @@
+{
+  "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": {
+    "O": {
+      "SMALL": "SMALL.BROAD",
+      "STANDARD": "STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.MULTI"
+    },
+    "R": {
+      "SMALL": "R_SMALL",
+      "STANDARD": "R_STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.R_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.R_MULTI"
+    },
+    "P": {
+      "SMALL": "P_SMALL.BROAD",
+      "STANDARD": "P_STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.P_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.P_MULTI"
+    },
+    "E": {
+      "INSPECT.STANDARD": "INSPECT.E_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.E_MULTI"
+    }
+  },
+  "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": {
+    "O": {
+      "SMALL": "SMALL",
+      "STANDARD": "STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.MULTI"
+    },
+    "R": {
+      "SMALL": "R_SMALL.BROAD",
+      "STANDARD": "R_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.R_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.R_MULTI"
+    },
+    "P": {
+      "SMALL": "P_SMALL",
+      "STANDARD": "P_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.P_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.P_MULTI"
+    },
+    "E": {
+      "INSPECT.STANDARD": "INSPECT.E_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.E_MULTI"
+    }
+  },
+  "pallets__click.fde47b4b.func_basic__619a980e": {
+    "O": {
+      "SMALL": "SMALL",
+      "STANDARD": "STANDARD",
+      "INSPECT.STANDARD": "INSPECT.STANDARD",
+      "INSPECT.MULTI": "INSPECT.MULTI"
+    },
+    "R": {
+      "SMALL": "R_SMALL",
+      "STANDARD": "R_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.R_STANDARD",
+      "INSPECT.MULTI": "INSPECT.R_MULTI"
+    },
+    "P": {
+      "SMALL": "P_SMALL",
+      "STANDARD": "P_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.P_STANDARD",
+      "INSPECT.MULTI": "INSPECT.P_MULTI"
+    },
+    "E": {
+      "INSPECT.STANDARD": "INSPECT.E_STANDARD",
+      "INSPECT.MULTI": "INSPECT.E_MULTI"
+    }
+  },
+  "pallets__click.fde47b4b.combine_file__k328265n": {
+    "O": {
+      "SMALL": "SMALL",
+      "STANDARD": "STANDARD",
+      "INSPECT.STANDARD": "INSPECT.STANDARD",
+      "INSPECT.MULTI": "INSPECT.MULTI"
+    },
+    "R": {
+      "SMALL": "R_SMALL",
+      "STANDARD": "R_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.R_STANDARD",
+      "INSPECT.MULTI": "INSPECT.R_MULTI"
+    },
+    "P": {
+      "SMALL": "P_SMALL",
+      "STANDARD": "P_STANDARD",
+      "INSPECT.STANDARD": "INSPECT.P_STANDARD",
+      "INSPECT.MULTI": "INSPECT.P_MULTI"
+    },
+    "E": {
+      "INSPECT.STANDARD": "INSPECT.E_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.E_MULTI"
+    }
+  },
+  "msiemens__tinydb.10644a0e.func_basic__hc0dwud7": {
+    "O": {
+      "SMALL": "SMALL.BROAD",
+      "STANDARD": "STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.MULTI"
+    },
+    "R": {
+      "SMALL": "R_SMALL.BROAD",
+      "STANDARD": "R_STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.R_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.R_MULTI"
+    },
+    "P": {
+      "SMALL": "P_SMALL.BROAD",
+      "STANDARD": "P_STANDARD.BROAD",
+      "INSPECT.STANDARD": "INSPECT.P_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.P_MULTI"
+    },
+    "E": {
+      "INSPECT.STANDARD": "INSPECT.E_STANDARD.BROAD",
+      "INSPECT.MULTI": "INSPECT.E_MULTI"
+    }
+  }
+}

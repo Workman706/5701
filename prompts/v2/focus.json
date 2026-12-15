@@ -1,0 +1,3 @@
+{
+  "FOCUS": "Prioritize the earliest public failure over the report. Locate the first operation that fails, including evaluation before a call. Check for missing definitions, broken overload implementations and repeated decorators. Restore the owning implementation at its proper scope, following working neighbors. Replace ineffective earlier edits instead of adding wrappers, duplicate statements or exception suppression. Preserve independent valid changes. Up to three product files."
+}

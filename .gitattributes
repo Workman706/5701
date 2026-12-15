@@ -1,0 +1,6 @@
+# Preserve byte-exact exported tables and patch context in the generated viewer.
+*.csv -text whitespace=cr-at-eol
+experiments/001_beam5/tree.html -text -whitespace
+*.jsonl text eol=lf
+*.json text eol=lf
+*.py text eol=lf

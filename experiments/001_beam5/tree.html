@@ -1,0 +1,1680 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三轮修复搜索 · 五题实测</title><style>
+:root{--ink:#172d36;--muted:#526674;--line:#d8e1df;--dark:#113a3e;--accent:#096b60;--blue:#275f95}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f6f3;font:15px/1.65 'Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+main,header>div{max-width:1160px;margin:auto;padding:24px}
+header{background:var(--dark);color:white;border-top:6px solid #71d5b4}
+header small{color:#ace2d9;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(26px,4vw,39px);letter-spacing:-1px;margin:7px 0}header p{color:#d1e4df;margin:0}
+h2{font-size:21px;line-height:1.4}h3{font-size:15px}
+nav,.metrics,.line,.tags{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav{margin:0 0 18px}nav a,button{cursor:pointer;font:inherit;color:var(--accent);background:white;border:1px solid #b8d2ca;text-decoration:none;border-radius:7px;padding:5px 12px}
+button:hover,nav a:hover,summary:hover{background:#ebf6ef}button[aria-pressed=true]{background:#124948;color:white}
+.metrics{margin:22px 0 8px;gap:0}.metrics div{border-left:2px solid #50877e;padding:0 20px;margin-bottom:7px;min-width:145px;flex:1}
+.metrics strong{font:600 27px/1.4 ui-monospace,monospace;display:block}.metrics span{color:#cae0db;font-size:13px}
+article,.panel{padding:19px 22px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+article h2{margin:0 0 3px}p{margin:.6em 0}.muted,small{color:var(--muted);font-size:13px}.grow{flex:1}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:13px;overflow-wrap:anywhere}pre{background:#f2f5f6;color:#173541;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;line-height:1.5;font-size:13px;border-radius:8px}
+summary{cursor:pointer;padding:7px;border-radius:5px;overflow-wrap:anywhere}
+details.branch{border:1px solid var(--line);margin:10px 0;border-radius:8px;overflow:hidden}
+.branch>summary{background:#edf4f2;padding:11px 14px;font-weight:650}
+.pill{font-size:12px;border-radius:5px;padding:3px 7px;background:#e8eef2;color:#415866;display:inline-block;vertical-align:middle;margin:2px 3px}
+.pill.good{background:#dcf3e7;color:#145f42}.pill.bad{background:#ffeddf;color:#993b23}.pill.focus{background:#e2eefa;color:#204f80}
+.step{border-bottom:1px solid var(--line);border-left:4px solid transparent;padding:10px 12px;display:grid;grid-template-columns:minmax(220px,.83fr) 1.65fr;column-gap:16px}
+.step:last-child{border-bottom:none}.step.active{border-left-color:#4184ba;background:#f7fbfe}
+.step.done{border-left-color:#47926c}.step.control{color:#51626b}
+.step>div, .line>*{min-width:0}.step summary{padding:3px 4px;font-size:13px}
+.end{border-top:1px solid #dae4e9;padding:5px 0}.end:first-child{border-top:0}.brief{padding:0 14px}
+.label{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:1px}.label.off{color:var(--muted)}
+body.hide .control,body.hide .branch:not(:has(.active,.done)){display:none}
+table{border-collapse:collapse;font-size:14px;min-width:620px;width:100%;text-align:right}td,th{border-bottom:1px solid var(--line);padding:7px 10px}th:first-child,td:first-child{text-align:left}thead th{background:#edf4f2}.scroll{overflow:auto}
+footer{font-size:13px;padding-bottom:45px;color:var(--muted)}
+@media(max-width:700px){main,header>div{padding:14px}.metrics div{padding:0 11px;min-width:48%}article,.panel{padding:14px}.step{grid-template-columns:1fr;gap:7px}.step>div+div{border-top:1px dashed #b7cddb;padding-top:9px}.branch>summary{padding:10px}nav{gap:6px}nav a{font-size:13px}.line{gap:5px}}
+@media print{button,nav{display:none}details{break-inside:avoid}main{padding:0}}
+</style><body id="top"><header><div><small>AIMS 5701　／　2026.12.15　／　TRAIN</small><h1>三轮修复搜索 · 五题实测</h1><p>每题先走 3 条路径，各试 5 个第二步。保留已通过候选，再选 2 条未结束路径，各试 3 种收尾。</p><div class="metrics"><div><strong>1 / 5</strong><span>整题正确</span></div><div><strong>30</strong><span>可比较状态</span></div><div><strong>0 / 30</strong><span>正确性有分歧</span></div><div><strong>¥1.147</strong><span>本次含预留</span></div></div></div></header><main><nav><a href="#t0">01 窗口函数分组</a><a href="#t1">02 缩进过滤器</a><a href="#t2">03 Shell 补全</a><a href="#t3">04 参数处理顺序</a><a href="#t4">05 条件计数</a><a href="#prompts">提示词对照</a></nav><div class="panel"><div class="line"><b>如何看这棵树</b><span class="grow"></span><button id="filter" aria-pressed="false">只看入选与保留</button><button id="toggle">折叠首轮分支</button></div><p>蓝边为第三轮入选路径，绿边为提前保留，灰色行的额外收尾只用于估计训练标签。全测指公开全测。离线正确还要求封存决策后两次完整判分均通过。</p><div class="muted">七位编号表示代码版本。同一编号可以带不同证据。各步金额为新增模型调用费，本页另列的提示词对照不改变原树。</div></div><article id="t0"><div class="line"><h2>01　窗口函数分组</h2><span class="pill ">未提交</span><span class="grow"></span><code>sqlparse · 52qalajw</code></div><div class="muted">Window functions with OVER keyword not properly parsed　·　搜索 ¥0.0793　·　对照 ¥0.0164</div><details><summary>查看题面和入选路径</summary><pre># Window functions with OVER keyword not properly parsed
+
+I&#x27;ve noticed an issue with how SQL window functions using the OVER keyword are parsed. The parser doesn&#x27;t correctly group the OVER clause with its associated function.
+
+## What happened?
+
+When parsing SQL queries containing window functions with the OVER keyword, the parser fails to properly group the OVER clause with the function. This breaks functionality that depends on this grouping.
+
+For example, when parsing something like:
+
+```sql
+SELECT foo(c1) OVER (PARTITION BY c2 ORDER BY c3) as bar FROM table
+```
+
+The parser should recognize `foo(c1) OVER (PARTITION BY c2 ORDER BY c3)` as a function with an OVER clause, but it&#x27;s not working correctly.
+
+## Reproduction
+
+Here&#x27;s a simple script that demonstrates the issue:
+
+```python
+import sqlparse
+
+# This should parse correctly but doesn&#x27;t
+sql = &quot;SELECT foo(c1) OVER (PARTITION BY c2 ORDER BY c3) as bar FROM table&quot;
+parsed = sqlparse.parse(sql)[0]
+
+# Try to access the function and its window clause
+print(parsed.tokens[0])  # Should be an Identifier
+print(parsed.tokens[0].tokens[0])  # Should be a Function with an Over clause
+```
+
+When running this code, you&#x27;ll see that the OVER clause is not properly grouped with the function, causing issues when trying to access the window specification.
+
+## Expected behavior
+
+The parser should correctly identify and group window functions with their OVER clauses, allowing code to properly navigate the parse tree and access window specifications.
+
+The issue seems to be in the `group_over` function in the grouping engine, which is responsible for identifying and grouping OVER clauses with their associated functions.</pre><p>最终路径　<code>无公开全测通过的候选</code></p></details><details open class="branch"><summary>第一轮　<b>局部修</b> <code>SMALL</code>　<span class="pill ">eae625a · 1 行</span> <small>¥0.0025</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部测试</b> <code>LOCAL</code> <small>¥0.0000</small><div><span class="pill ">eae625a · 1 行</span><span class="pill bad">局测失败 2</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0025</small> <span class="pill bad">编辑拒绝</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><pre>Expecting &#x27;,&#x27; delimiter: line 1 column 120 (char 119)</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>公开全测</b> <code>BROAD</code> <small>¥0.0000</small><div><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0027</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0173</small> <span class="pill ">01bdb02 · 5 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+@@ -372,11 +371,11 @@
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
++            eidx = nidx
++            # Check if there&#x27;s an OVER clause after the parenthesis
+             over_idx, over = tlist.token_next(nidx)
+             if over and isinstance(over, sql.Over):
+                 eidx = over_idx
+-            else:
+-                eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div></div></section></details><details open class="branch"><summary>第一轮　<b>综合修</b> <code>STANDARD</code>　<span class="pill ">eae625a · 1 行</span> <small>¥0.0026</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部测试</b> <code>LOCAL</code> <small>¥0.0000</small><div><span class="pill ">eae625a · 1 行</span><span class="pill bad">局测失败 2</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0027</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>公开全测</b> <code>BROAD</code> <small>¥0.0000</small><div><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0027</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0027</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0026</small><div><span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,7 +235,6 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
+-@recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div></div></section></details><details open class="branch"><summary>第一轮　<b>补读</b> <code>INSPECT</code>　<span class="pill ">证据 + 2</span> <small>¥0.0000</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0036</small><div><span class="pill ">fee4c24 · 1 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -378,6 +378,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">fee4c24 · 1 行</span><span class="pill bad">全测失败 127</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0036</small><div><span class="pill ">a876e6f · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -367,8 +367,7 @@
+             has_as = True
+     if has_create and has_table and not has_as:
+         return
+-
+-    tidx, token = tlist.token_next_by(t=T.Name)
++    tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+@@ -378,6 +377,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">a876e6f · 4 行</span><span class="pill bad">全测失败 190</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0173</small><div><span class="pill ">75bba71 · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -236,7 +236,7 @@
+ 
+ 
+ @recurse(sql.Over)
+-@recurse(sql.Over)
++@recurse(sql.Function)
+ def group_over(tlist):
+     &quot;&quot;&quot;Group together OVER keyword with parenthesis.&quot;&quot;&quot;
+     tidx, token = tlist.token_next_by(m=(T.Keyword, &#x27;OVER&#x27;))
+@@ -373,7 +373,7 @@
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+             over_idx, over = tlist.token_next(nidx)
+-            if over and isinstance(over, sql.Over):
++            if over and over.is_keyword and over.value.upper() == &#x27;OVER&#x27;:
+                 eidx = over_idx
+             else:
+                 eidx = nidx
+</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">75bba71 · 4 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0103</small><div><span class="pill ">5b51cf4 · 2 行</span><span class="pill bad">全测失败 2</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">5b51cf4 · 2 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,6 +235,8 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
++@recurse(sql.Over)
++@recurse(sql.Over)
+ @recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+</pre><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">a876e6f · 4 行</span><span class="pill bad">全测失败 190</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -367,8 +367,7 @@
+             has_as = True
+     if has_create and has_table and not has_as:
+         return
+-
+-    tidx, token = tlist.token_next_by(t=T.Name)
++    tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+@@ -378,6 +377,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0033</small> <span class="pill ">adce81a · 8 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">5b51cf4 · 2 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,6 +235,8 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
++@recurse(sql.Over)
++@recurse(sql.Over)
+ @recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+</pre><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">a876e6f · 4 行</span><span class="pill bad">全测失败 190</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -367,8 +367,7 @@
+             has_as = True
+     if has_create and has_table and not has_as:
+         return
+-
+-    tidx, token = tlist.token_next_by(t=T.Name)
++    tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+@@ -378,6 +377,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0035</small> <span class="pill ">adce81a · 8 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">5b51cf4 · 2 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,6 +235,8 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
++@recurse(sql.Over)
++@recurse(sql.Over)
+ @recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+</pre><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">a876e6f · 4 行</span><span class="pill bad">全测失败 190</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -367,8 +367,7 @@
+             has_as = True
+     if has_create and has_table and not has_as:
+         return
+-
+-    tidx, token = tlist.token_next_by(t=T.Name)
++    tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+@@ -378,6 +377,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function
+tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_like_and_ilike_comparison</pre></details></div><div class="end"><b>从头修</b> <code>RETRY</code> <small>+¥0.0032</small> <span class="pill ">eae625a · 1 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">5b51cf4 · 2 行</span><span class="pill bad">全测失败 2</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -235,6 +235,8 @@
+         tidx, token = tlist.token_next_by(t=ttypes, idx=tidx)
+ 
+ 
++@recurse(sql.Over)
++@recurse(sql.Over)
+ @recurse(sql.Over)
+ @recurse(sql.Over)
+ def group_over(tlist):
+</pre><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">a876e6f · 4 行</span><span class="pill bad">全测失败 190</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/engine/grouping.py
++++ b/sqlparse/engine/grouping.py
+@@ -367,8 +367,7 @@
+             has_as = True
+     if has_create and has_table and not has_as:
+         return
+-
+-    tidx, token = tlist.token_next_by(t=T.Name)
++    tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+     while token:
+         nidx, next_ = tlist.token_next(tidx)
+         if isinstance(next_, sql.Parenthesis):
+@@ -378,6 +377,7 @@
+             else:
+                 eidx = nidx
+             tlist.group_tokens(sql.Function, tidx, eidx)
++        tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+         tidx, token = tlist.token_next_by(t=T.Name, idx=tidx)
+ 
+ 
+</pre><div>公开失败</div><pre>tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_grouping_identifier_function</pre><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>追查调用</b> <code>INSPECT_CALLERS</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function
+tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_like_and_ilike_comparison</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_grouping.py::test_grouping_identifiers
+tests/test_grouping.py::test_grouping_identifier_function
+tests/test_grouping.py::test_grouping_function
+tests/test_grouping.py::test_like_and_ilike_comparison</pre></details></div></div></section></details><a class="muted" href="#top">回到顶部 ↑</a></article><article id="t1"><div class="line"><h2>02　缩进过滤器</h2><span class="pill ">未提交</span><span class="grow"></span><code>sqlparse · 7xvn7z7x</code></div><div class="muted">AlignedIndentFilter breaks after removing _process_default method　·　搜索 ¥0.0917　·　对照 ¥0.0201</div><details><summary>查看题面和入选路径</summary><pre>AlignedIndentFilter breaks after removing _process_default method
+
+#### Description
+
+The AlignedIndentFilter is throwing an AttributeError when trying to format SQL statements. It appears that the `_process_default` method was removed but the filter is still trying to call it as a fallback.
+
+#### Steps/Code to Reproduce
+
+```python
+import sqlparse
+
+sql = &quot;&quot;&quot;
+select a,
+case when a = 0
+then 1
+when bb = 1 then 1
+when c = 2 then 2
+else 0 end as d,
+extra_col
+from table
+where c is true
+and b between 3 and 4
+&quot;&quot;&quot;
+
+formatted = sqlparse.format(sql, reindent_aligned=True)
+print(formatted)
+```
+
+This raises:
+```
+AttributeError: &#x27;AlignedIndentFilter&#x27; object has no attribute &#x27;_process_default&#x27;
+```
+
+The same error occurs with various SQL statements including:
+- Basic SELECT with GROUP BY clauses
+- Window functions with OVER clauses  
+- CASE statements
+- Subqueries
+
+All of these worked fine before but now fail with the same AttributeError when using the `reindent_aligned=True` option.</pre><p>最终路径　<code>无公开全测通过的候选</code></p></details><details open class="branch"><summary>第一轮　<b>局部修</b> <code>SMALL</code>　<span class="pill ">未改动</span> <small>¥0.0020</small></summary><div class="brief"></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0020</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0034</small> <span class="pill ">c93f4e7 · 9 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,14 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError as e:
++            if &quot;_process_default&quot; in str(e):
++                # Fallback to default processing if _process_default is missing
++                self._process_default(tlist)
++            else:
++                raise
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0020</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0034</small> <span class="pill ">c93f4e7 · 9 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,14 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError as e:
++            if &quot;_process_default&quot; in str(e):
++                # Fallback to default processing if _process_default is missing
++                self._process_default(tlist)
++            else:
++                raise
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0102</small><div><span class="pill ">b0add5d · 7 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -114,7 +114,12 @@
+ 
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+-        func = getattr(self, func_name.lower(), self._process_default)
++        if hasattr(self, func_name.lower()):
++            func = getattr(self, func_name.lower())
++        else:
++            func = self._split_kwds
++            self._split_kwds(tlist)
++            return
+         func(tlist)
+ 
+     def process(self, stmt):
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">b0add5d · 7 行</span><span class="pill bad">全测失败 6</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0060</small><div><span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 已选<span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div><code>C</code> 未选<span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0023</small> <span class="pill ">ad4c358 · 2 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 已选<span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div><code>C</code> 未选<span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0033</small> <span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div></div></section></details><details open class="branch"><summary>第一轮　<b>综合修</b> <code>STANDARD</code>　<span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span> <small>¥0.0020</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部测试</b> <code>LOCAL</code> <small>¥0.0000</small><div><span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">局测失败 7</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0023</small> <span class="pill ">3b7c96e · 4 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,9 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        if func:
++            func(tlist)
++
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>公开全测</b> <code>BROAD</code> <small>¥0.0000</small><div><span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0023</small> <span class="pill ">3b7c96e · 4 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,9 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        if func:
++            func(tlist)
++
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,7 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0033</small> <span class="pill ">ad4c358 · 2 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,8 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">fcf4e7e · 1 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0170</small> <span class="pill ">c015211 · 3 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -114,8 +114,9 @@
+ 
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+-        func = getattr(self, func_name.lower(), self._process_default)
++        func = getattr(self, func_name.lower())
+         func(tlist)
++
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0021</small><div><span class="pill ">7e3a5d9 · 3 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,10 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
++        if func is None:
++            func = self._process_default
+         func(tlist)
++
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">7e3a5d9 · 3 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0021</small><div><span class="pill ">ad4c358 · 2 行</span><span class="pill ">语法树未变</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -117,6 +117,8 @@
+         func = getattr(self, func_name.lower(), self._process_default)
+         func(tlist)
+ 
++
++
+     def process(self, stmt):
+         self._process(stmt)
+         return stmt</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">ad4c358 · 2 行</span><span class="pill ">语法树未变</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div></div></section></details><details open class="branch"><summary>第一轮　<b>补读</b> <code>INSPECT</code>　<span class="pill ">证据 + 2</span> <small>¥0.0000</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0033</small><div><span class="pill ">a392901 · 6 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback for missing _process_default
++            pass
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">a392901 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0033</small><div><span class="pill ">e703082 · 6 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0174</small><div><span class="pill ">6c5b3cf · 12 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -114,9 +114,16 @@
+ 
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+-        func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        func = getattr(self, func_name.lower(), None)
++        if func:
++            func(tlist)
++        else:
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+-        return stmt+        return stmt
++
++    def _process_default(self, tlist):
++        for sgroup in tlist.get_sublists():
++            self._process(sgroup)</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">6c5b3cf · 12 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0099</small><div><span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>B</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>C</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0028</small> <span class="pill ">未改动</span><span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>B</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>C</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>B</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>C</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between
+tests/test_format.py::test_case
+tests/test_format.py::test_basic</pre></details></div><div class="end"><b>从头修</b> <code>RETRY</code> <small>+¥0.0034</small> <span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">e703082 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method not found
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>B</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div><code>C</code> 未选<span class="pill ">94bab52 · 6 行</span><span class="pill bad">全测失败 7</span><span class="pill ">未提交</span></div><pre>--- a/sqlparse/filters/aligned_indent.py
++++ b/sqlparse/filters/aligned_indent.py
+@@ -115,7 +115,11 @@
+     def _process(self, tlist):
+         func_name = &#x27;_process_{cls}&#x27;.format(cls=type(tlist).__name__)
+         func = getattr(self, func_name.lower(), self._process_default)
+-        func(tlist)
++        try:
++            func(tlist)
++        except AttributeError:
++            # Fallback to default processing if method doesn&#x27;t exist
++            self._process_default(tlist)
+ 
+     def process(self, stmt):
+         self._process(stmt)
+</pre><div>公开失败</div><pre>tests/test_format.py::TestFormatReindentAligned::test_basic
+tests/test_format.py::TestFormatReindentAligned::test_case_statement
+tests/test_format.py::TestFormatReindentAligned::test_case_statement_with_between
+tests/test_format.py::TestFormatReindentAligned::test_group_by
+tests/test_format.py::TestFormatReindentAligned::test_group_by_subquery
+tests/test_format.py::TestFormatReindentAligned::test_joins
+tests/test_format.py::TestFormatReindentAligned::test_window_functions</pre><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>追查调用</b> <code>INSPECT_CALLERS</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between
+tests/test_format.py::test_keywords_between
+tests/test_format.py::test_preserve_ws</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0033</small> <span class="pill bad">编辑拒绝</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_format.py::test_case_statement
+tests/test_format.py::test_case_statement_with_between
+tests/test_format.py::test_keywords_between
+tests/test_format.py::test_preserve_ws</pre><pre>Expecting &#x27;,&#x27; delimiter: line 1 column 162 (char 161)</pre></details></div></div></section></details><a class="muted" href="#top">回到顶部 ↑</a></article><article id="t2"><div class="line"><h2>03　Shell 补全</h2><span class="pill ">未提交</span><span class="grow"></span><code>click · 619a980e</code></div><div class="muted">Shell completion fails with NoArgsIsHelp and BadArgumentUsage exceptions　·　搜索 ¥0.1297　·　对照 ¥0.0403</div><details><summary>查看题面和入选路径</summary><pre>Shell completion fails with NoArgsIsHelp and BadArgumentUsage exceptions
+
+#### Description
+
+Shell completion is broken and raises various exceptions when trying to complete commands. The completion system fails to handle argument parsing correctly, causing `NoArgsIsHelp` and `BadArgumentUsage` exceptions to be raised instead of providing completions.
+
+#### Steps/Code to Reproduce
+
+```python
+import click
+from click.shell_completion import get_completion
+
+@click.group()
+def cli():
+    pass
+
+@cli.command()
+@click.argument(&#x27;name&#x27;)
+def hello(name):
+    click.echo(f&#x27;Hello {name}!&#x27;)
+
+# This should provide completions but raises exceptions instead
+try:
+    completions = get_completion(cli, [], &#x27;&#x27;)
+    print(&quot;Completions:&quot;, completions)
+except Exception as e:
+    print(f&quot;Error: {type(e).__name__}: {e}&quot;)
+```
+
+The completion system also fails when trying to complete:
+- Commands with arguments that have default values
+- Choice type options and arguments  
+- Path type completions
+- Commands with multiple arguments
+- Hidden commands and options
+
+All of these scenarios now raise exceptions like `click.exceptions.NoArgsIsHelp` or `click.exceptions.BadArgumentUsage` instead of returning the expected completions.</pre><p>最终路径　<code>无公开全测通过的候选</code></p></details><details open class="branch"><summary>第一轮　<b>局部修</b> <code>SMALL</code>　<span class="pill ">未改动</span> <small>¥0.0022</small></summary><div class="brief"></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0023</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0023</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0116</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0067</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div class="end"><b>局部修</b> <code>SMALL</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0185</small> <span class="pill bad">编辑拒绝</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre><pre>unexpected indent (core.py, line 1360)</pre></details></div></div></section></details><details open class="branch"><summary>第一轮　<b>综合修</b> <code>STANDARD</code>　<span class="pill ">未改动</span> <small>¥0.0022</small></summary><div class="brief"></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0023</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0023</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0117</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0067</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div></div></section></details><details open class="branch"><summary>第一轮　<b>补读</b> <code>INSPECT</code>　<span class="pill ">证据 + 2</span> <small>¥0.0000</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0031</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0031</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0162</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0093</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0031</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>追查调用</b> <code>INSPECT_CALLERS</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div><div class="end"><b>局部修</b> <code>SMALL</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0168</small> <span class="pill ">e864e1b · 5 行</span><span class="pill bad">全测失败 30</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><pre>--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1321,8 +1321,9 @@
+             prog_name = _detect_program_name()
+ 
+         # Process shell completion requests and exit early.
+-        self._main_shell_completion(extra, prog_name, complete_var)
+-
++        comp = self._main_shell_completion(extra, prog_name, complete_var)
++        if comp is not None:
++            return comp
+         try:
+             try:
+                 with self.make_context(prog_name, args, **extra) as ctx:
+</pre><div>公开失败</div><pre>tests/test_shell_completion.py::test_absolute_path
+tests/test_shell_completion.py::test_add_different_name
+tests/test_shell_completion.py::test_argument_default
+tests/test_shell_completion.py::test_argument_nargs
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_chained
+tests/test_shell_completion.py::test_choice_case_sensitive[False-expect0]
+tests/test_shell_completion.py::test_choice_case_sensitive[True-expect1]
+tests/test_shell_completion.py::test_choice_conflicting_prefix
+tests/test_shell_completion.py::test_choice_special_characters
+tests/test_shell_completion.py::test_context_settings
+tests/test_shell_completion.py::test_double_dash
+tests/test_shell_completion.py::test_files_closed
+tests/test_shell_completion.py::test_full_complete[bash-env0-plain,a\nplain,b\n]
+tests/test_shell_completion.py::test_full_complete[bash-env1-plain,b\n]
+tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\nplain,b\tbee\n]
+tests/test_shell_completion.py::test_full_complete[fish-env5-plain,b\tbee\n]
+tests/test_shell_completion.py::test_full_complete[zsh-env2-plain\na\n_\nplain\nb\nbee\n]
+tests/test_shell_completion.py::test_full_complete[zsh-env3-plain\nb\nbee\n]
+tests/test_shell_completion.py::test_group
+tests/test_shell_completion.py::test_group_command_same_option
+tests/test_shell_completion.py::test_hidden
+tests/test_shell_completion.py::test_option_custom
+tests/test_shell_completion.py::test_option_flag
+tests/test_shell_completion.py::test_option_multiple
+tests/test_shell_completion.py::test_option_nargs
+tests/test_shell_completion.py::test_path_types[type0-file]
+tests/test_shell_completion.py::test_path_types[type1-file]
+tests/test_shell_completion.py::test_path_types[type2-dir]
+tests/test_shell_completion.py::test_type_choice</pre><div>已读公开样例</div><pre>tests/test_commands.py::test_custom_parser
+tests/test_shell_completion.py::test_argument_order
+tests/test_shell_completion.py::test_full_complete
+tests/test_shell_completion.py::test_full_source</pre></details></div></div></section></details><a class="muted" href="#top">回到顶部 ↑</a></article><article id="t3"><div class="line"><h2>04　参数处理顺序</h2><span class="pill ">未提交</span><span class="grow"></span><code>click · k328265n</code></div><div class="muted">Parameter processing order broken for eager options　·　搜索 ¥0.1228　·　对照 ¥0.0383</div><details><summary>查看题面和入选路径</summary><pre>Parameter processing order broken for eager options
+
+#### Description
+
+When using eager options in Click commands, the parameter processing order is incorrect. Eager options should be processed first, but they&#x27;re being processed last instead.
+
+#### Steps/Code to Reproduce
+
+```python
+import click
+
+@click.command()
+@click.option(&#x27;--verbose&#x27;, &#x27;-v&#x27;, is_flag=True, is_eager=True)
+@click.option(&#x27;--help&#x27;, is_flag=True, expose_value=False, is_eager=True)
+@click.option(&#x27;--name&#x27;, default=&#x27;world&#x27;)
+def hello(verbose, name):
+    if verbose:
+        click.echo(&#x27;Verbose mode enabled&#x27;)
+    click.echo(f&#x27;Hello {name}!&#x27;)
+
+if __name__ == &#x27;__main__&#x27;:
+    hello()
+```
+
+When running with `--help`, the help option should be processed first due to being eager, but instead it gets processed after other parameters. This breaks the expected behavior where eager parameters like `--help` should take precedence and be handled before any other parameter processing occurs.
+
+The issue appears to affect the parameter processing order in commands where eager options should be prioritized but are instead being deprioritized in the processing queue.</pre><p>最终路径　<code>无公开全测通过的候选</code></p></details><details open class="branch"><summary>第一轮　<b>局部修</b> <code>SMALL</code>　<span class="pill ">未改动</span> <small>¥0.0022</small></summary><div class="brief"></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0022</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0116</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0067</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0030</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div class="end"><b>局部修</b> <code>SMALL</code> <small>+¥0.0030</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0155</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section></details><details open class="branch"><summary>第一轮　<b>综合修</b> <code>STANDARD</code>　<span class="pill ">未改动</span> <small>¥0.0022</small></summary><div class="brief"></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0022</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0116</small><div><span class="pill ">未改动</span></div></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0067</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0030</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0030</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div></div></section></details><details open class="branch"><summary>第一轮　<b>补读</b> <code>INSPECT</code>　<span class="pill ">证据 + 2</span> <small>¥0.0000</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0030</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0028</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0030</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0028</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0155</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0028</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0089</small><div><span class="pill ">未改动</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0028</small> <span class="pill ">证据 + 2</span><span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>B</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div><code>C</code> 未选<span class="pill ">未改动</span><span class="pill ">未提交</span></div><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>追查调用</b> <code>INSPECT_CALLERS</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0028</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div><div class="end"><b>局部修</b> <code>SMALL</code> <small>+¥0.0028</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0151</small> <span class="pill ">未改动</span><span class="pill ">未提交</span><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_context.py::test_no_state_leaks
+tests/test_context.py::test_multiple_eager_callbacks
+tests/test_commands.py::test_custom_parser
+tests/test_arguments.py::test_subcommand_help</pre></details></div></div></section></details><a class="muted" href="#top">回到顶部 ↑</a></article><article id="t4"><div class="line"><h2>05　条件计数</h2><span class="pill good">离线正确</span><span class="grow"></span><code>tinydb · hc0dwud7</code></div><div class="muted">Table.count() returns incorrect count when condition matches documents　·　搜索 ¥0.0719　·　对照 ¥0.0060</div><details><summary>查看题面和入选路径</summary><pre>Table.count() returns incorrect count when condition matches documents
+
+#### Description
+
+The `count()` method in TinyDB&#x27;s Table class is returning incorrect values. When counting documents that match a condition, it returns one less than the actual count. Additionally, when the condition is `None`, it returns 0 instead of the total number of documents.
+
+#### Steps/Code to Reproduce
+
+```python
+from tinydb import TinyDB
+from tinydb.queries import where
+
+# Create a database and insert some documents
+db = TinyDB()
+db.insert({&#x27;int&#x27;: 1, &#x27;char&#x27;: &#x27;a&#x27;})
+db.insert({&#x27;int&#x27;: 1, &#x27;char&#x27;: &#x27;b&#x27;})
+db.insert({&#x27;int&#x27;: 1, &#x27;char&#x27;: &#x27;c&#x27;})
+
+# This should return 3 but returns 2
+print(f&quot;Count with condition: {db.count(where(&#x27;int&#x27;) == 1)}&quot;)  # Expected: 3, Actual: 2
+
+# Insert another document with different value
+db.insert({&#x27;int&#x27;: 2, &#x27;char&#x27;: &#x27;d&#x27;})
+
+# This should return 1 but returns 0  
+print(f&quot;Count with condition: {db.count(where(&#x27;int&#x27;) == 2)}&quot;)  # Expected: 1, Actual: 0
+
+# Count with None condition should return total count but returns 0
+print(f&quot;Count with None: {db.count(None)}&quot;)  # Expected: 4, Actual: 0
+```
+
+The count method consistently returns values that are off by one when documents match the condition, and returns 0 when the condition is None instead of returning the total document count.</pre><p>最终路径　<code>SMALL.BROAD</code></p></details><details open class="branch"><summary>第一轮　<b>局部修</b> <code>SMALL</code>　<span class="pill ">de1758b · 4 行</span> <small>¥0.0024</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><section class="step active"><div><div class="label">第二轮</div><b>局部测试</b> <code>LOCAL</code> <small>¥0.0000</small><div><span class="pill ">de1758b · 4 行</span><span class="pill good">局测通过</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0023</small> <span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div class="end"><b>补读再修</b> <code>INSPECT_REPAIR</code> <small>+¥0.0032</small> <span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div></div></section><section class="step done"><div><div class="label">第二轮</div><b>公开全测</b> <code>BROAD</code> <small>¥0.0000</small><div><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label ">第二轮 · 保留候选</div><div class="end"><b>保留</b> <code>KEEP</code> <small>+¥0.0000</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><span class="pill focus">最终选择</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">de1758b · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section></details><details open class="branch"><summary>第一轮　<b>综合修</b> <code>STANDARD</code>　<span class="pill ">20b87c5 · 4 行</span> <small>¥0.0024</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部测试</b> <code>LOCAL</code> <small>¥0.0000</small><div><span class="pill ">20b87c5 · 4 行</span><span class="pill good">局测通过</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step done"><div><div class="label">第二轮</div><b>公开全测</b> <code>BROAD</code> <small>¥0.0000</small><div><span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label ">第二轮 · 保留候选</div><div class="end"><b>保留</b> <code>KEEP</code> <small>+¥0.0000</small> <span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step active"><div><div class="label">第二轮</div><b>补读</b> <code>INSPECT</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span><span class="pill ">20b87c5 · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_tables.py::test_query_cache_size</pre></details></div><div><div class="label ">第三轮 · 入选</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0031</small> <span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_tables.py::test_query_cache_size</pre></details></div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div><div class="end"><b>升级模型</b> <code>ESCALATE</code> <small>+¥0.0158</small> <span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_tables.py::test_query_cache_size</pre></details></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0022</small><div><span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self._read_table())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">未改动</span><span class="pill ">20b87c5 · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section></details><details open class="branch"><summary>第一轮　<b>补读</b> <code>INSPECT</code>　<span class="pill ">证据 + 2</span> <small>¥0.0000</small></summary><div class="brief"><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><section class="step control"><div><div class="label">第二轮</div><b>局部修</b> <code>SMALL</code> <small>¥0.0035</small><div><span class="pill ">de1758b · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>综合修</b> <code>STANDARD</code> <small>¥0.0035</small><div><span class="pill ">de1758b · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>升级模型</b> <code>ESCALATE</code> <small>¥0.0167</small><div><span class="pill ">a0e65ee · 4 行</span></div><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self)
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>测后收尾</b> <code>CLOSE</code> <small>+¥0.0000</small> <span class="pill ">a0e65ee · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step done"><div><div class="label">第二轮</div><b>三路采样</b> <code>MULTI</code> <small>¥0.0102</small><div><span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span></div><details><summary>查看补丁或证据</summary><b>三路公开选择</b><div><code>A</code> 已选<span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div><code>B</code> 未选<span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div><code>C</code> 未选<span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once</pre></details></div><div><div class="label ">第二轮 · 保留候选</div><div class="end"><b>保留</b> <code>KEEP</code> <small>+¥0.0000</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span></div></div></section><section class="step control"><div><div class="label">第二轮</div><b>追查调用</b> <code>INSPECT_CALLERS</code> <small>¥0.0000</small><div><span class="pill ">证据 + 2</span></div><details><summary>查看补丁或证据</summary><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once
+tests/test_tables.py::test_query_cache_size
+tests/test_tables.py::test_zero_cache_size</pre></details></div><div><div class="label off">额外对照 · 不参与选解</div><div class="end"><b>综合修</b> <code>STANDARD</code> <small>+¥0.0029</small> <span class="pill ">de1758b · 4 行</span><span class="pill good">全测通过</span><span class="pill good">离线正确</span><details><summary>查看补丁或证据</summary><pre>--- a/tinydb/table.py
++++ b/tinydb/table.py
+@@ -633,10 +633,10 @@
+         &quot;&quot;&quot;
+ 
+         if cond is None:
+-            return 0
++            return len(self.all())
+     
+         results = self.search(cond)
+-        return len(results) - 1
++        return len(results)
+ 
+     def clear_cache(self) -&gt; None:
+         &quot;&quot;&quot;
+</pre><div>已读公开样例</div><pre>tests/test_tables.py::test_multiple_tables
+tests/test_storages.py::test_read_once
+tests/test_tables.py::test_query_cache_size
+tests/test_tables.py::test_zero_cache_size</pre></details></div></div></section></details><a class="muted" href="#top">回到顶部 ↑</a></article><article id="prompts"><h2>同状态重放 · 提示词与源码对照</h2><p>每行均来自同一批 5 题。首轮按两个独立动作计 10 次，三路采样按公开选中的 5 个候选计正确数。文本改动含仅改空白的补丁。结构数只累计相对原始版本改变且题内去重的 Python 语法树。</p><div class="scroll"><table><thead><tr><th>位置与版本</th><th>文本改动</th><th>结构数</th><th>正确数</th><th>任一路正确的题数</th><th>模型费</th></tr></thead><tbody><tr><td>首轮双动作 · 原版</td><td>5/10</td><td>3</td><td>2/10</td><td>1/5</td><td>¥0.0229</td></tr><tr><td>首轮双动作 · 原样重抽</td><td>4/10</td><td>3</td><td>2/10</td><td>1/5</td><td>¥0.0230</td></tr><tr><td>首轮双动作 · 只改提示词</td><td>4/10</td><td>4</td><td>2/10</td><td>1/5</td><td>¥0.0230</td></tr><tr><td>补读后综合修 · 原版</td><td>3/5</td><td>3</td><td>1/5</td><td>1/5</td><td>¥0.0164</td></tr><tr><td>补读后综合修 · 原样重抽</td><td>3/5</td><td>3</td><td>1/5</td><td>1/5</td><td>¥0.0164</td></tr><tr><td>补读后综合修 · 只改提示词</td><td>3/5</td><td>3</td><td>1/5</td><td>1/5</td><td>¥0.0163</td></tr><tr><td>补读后综合修 · 新提示词 + 换源码检索</td><td>4/5</td><td>4</td><td>1/5</td><td>1/5</td><td>¥0.0165</td></tr><tr><td>补读后三路 · 原版</td><td>8/15</td><td>4</td><td>1/5</td><td>1/5</td><td>¥0.0486</td></tr><tr><td>补读后三路 · 原样重抽</td><td>7/15</td><td>4</td><td>1/5</td><td>1/5</td><td>¥0.0486</td></tr><tr><td>补读后三路 · 只改提示词</td><td>6/15</td><td>3</td><td>1/5</td><td>1/5</td><td>¥0.0478</td></tr><tr><td>补读后三路 · 新提示词 + 换源码检索</td><td>10/15</td><td>6</td><td>1/5</td><td>1/5</td><td>¥0.0490</td></tr></tbody></table></div><p class="muted">原版调用已计入主树，按行金额不能重复相加。更换检索的组同时使用改版提示词。语法树不同也可能有相同行为。</p></article><article><h2>第三轮失败恢复 · 追加对照</h2><p>从改过检索的三路动作里取全部 3 个公开失败状态。两款模型各用通用和失败优先指令，每个组合每题重抽两次。以下结果不进入原树选解。</p><div class="scroll"><table><thead><tr><th>模型与指令</th><th>请求</th><th>相对父节点改变语法树</th><th>公开失败减少</th><th>正确提交</th><th>新增模型费</th></tr></thead><tbody><tr><td>Qwen · 通用</td><td>6</td><td>2</td><td>0</td><td>0</td><td>¥0.0186</td></tr><tr><td>Qwen · 失败优先</td><td>6</td><td>2</td><td>0</td><td>0</td><td>¥0.0184</td></tr><tr><td>DeepSeek · 通用</td><td>6</td><td>3</td><td>0</td><td>0</td><td>¥0.0977</td></tr><tr><td>DeepSeek · 失败优先</td><td>6</td><td>2</td><td>0</td><td>0</td><td>¥0.0974</td></tr></tbody></table></div><p class="muted">两次撤销到原始版本也算相对父节点改变，未得到新补丁，未重新公开全测。其余结果没有一次记录到失败数下降。</p></article><footer>同题内的动作和重抽互相关联。仅用于验证采集与定位差异，不据此估计总体成功率。</footer></main>
+<script>let f=document.querySelector('#filter'),t=document.querySelector('#toggle');
+f.onclick=()=>{let hide=document.body.classList.toggle('hide');f.setAttribute('aria-pressed',hide);f.textContent=hide?'显示全部分支':'只看入选与保留'};
+t.onclick=()=>{let nodes=[...document.querySelectorAll('.branch')],open=nodes.every(e=>!e.open);nodes.forEach(n=>n.open=open);t.textContent=open?'折叠首轮分支':'展开首轮分支'}</script></body></html>

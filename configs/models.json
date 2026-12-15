@@ -1,0 +1,18 @@
+{
+  "qwen": {
+    "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "prices": [
+      0.7,
+      2.8
+    ],
+    "tokenizer": "tokenizer.json"
+  },
+  "v32": {
+    "id": "deepseek-ai/DeepSeek-V3.2",
+    "prices": [
+      4.0,
+      6.0
+    ],
+    "tokenizer": "deepseek-v3.2-tokenizer.json"
+  }
+}

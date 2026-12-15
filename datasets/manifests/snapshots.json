@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "sqlparse": {
+      "archive": "sqlparse-d802518f3673051449163fc84fe1455448f79b3b.tar.gz",
+      "archive_sha256": "307ef4fc0dbd304b523831fc26950949aa540963c30f20de96acdd526143828e",
+      "clean_tree_sha256": "a06a029ab952c78695745b9eaf27089339c4fec6f0146c4c376d2d52a9b61b6a",
+      "file_count": 80,
+      "table": "andialbrecht__sqlparse.e57923b3.jsonl",
+      "table_sha256": "5f3520c28d6ae009f11bcab53326cb3d8f16538fd94f56b4bc232ffac1b0280f"
+    },
+    "click": {
+      "archive": "click-642a0737fd895f3adba643e7502081ce98f5abbb.tar.gz",
+      "archive_sha256": "ad62402088f63877316345b56325800a464d0ce3587f98c22604852fbb63b991",
+      "clean_tree_sha256": "337a8bc968210184135c5814d5a4b3d36f1224198f360cc4d069c6b724cc7ecc",
+      "file_count": 143,
+      "table": "pallets__click.fde47b4b.jsonl",
+      "table_sha256": "9c1920c0b7ad72699b33f542606909afc8fec0fdd73e877291bb54f28ee273a4"
+    },
+    "tinydb": {
+      "archive": "tinydb-278700580526dd378f18f40b641885ec78df63e1.tar.gz",
+      "archive_sha256": "ae5299f945c1d05cfdc8198621e567f803b3d1b2bba7aa8ebdc5b957f0c40d33",
+      "clean_tree_sha256": "b1320cfb568988656db1a17b5122b29f828dbd0d35eb771369184f14f11ab796",
+      "file_count": 60,
+      "table": "msiemens__tinydb.10644a0e.jsonl",
+      "table_sha256": "707cba36234644ccf581d9f507c5a66fa2190fd4261a72171b8d44491dc57a96"
+    }
+  },
+  "public_sha256": {
+    "andialbrecht__sqlparse.e57923b3.lm_rewrite__52qalajw": "ad803cf3d2f7b0eb9b506c1b5018d71cc8e261d05ad90217ebaae11d8de77cbc",
+    "andialbrecht__sqlparse.e57923b3.func_pm_class_rm_funcs__7xvn7z7x": "937312c737676cbb44c2b79659dbb86f9c98eb23f546cc73bffd98d751f60691",
+    "pallets__click.fde47b4b.func_basic__619a980e": "5b5d113e202b42baa03f78ede413942508bb5b667407ef9faacfd6dfebe7bb33",
+    "pallets__click.fde47b4b.combine_file__k328265n": "68db802b1569cbb7458ee88359faa32b86c1435b9d21c06fc896572194590f3a",
+    "msiemens__tinydb.10644a0e.func_basic__hc0dwud7": "d42b4b4675aa4caa504d09c2c3247e18147b5daee0f6c71274943361f7f7e219"
+  }
+}

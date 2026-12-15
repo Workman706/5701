@@ -1,0 +1,14 @@
+[
+  {
+    "source": "feasibility/FRAMEWORK24_FINDINGS_ZH.md",
+    "original_sha256": "f6c388048069a3b6aa905900fc466b353cc0cf383e984f3d41e5cea668c71467",
+    "archived": "pilot24.md",
+    "sha256": "56e636f6755f6e3d18742e4f2d4df5a7a2d7813c315fe05e1a6345cc68ad44c4"
+  },
+  {
+    "source": "feasibility/CODERESCUE_EXTENSION_ZH.md",
+    "original_sha256": "369627f1995722dd4298b4a291deea41f6042fc8fa65de64d859587a042c49c9",
+    "archived": "design.md",
+    "sha256": "425185108f2737848a637223c1890971ebf1c72d84c1038c30cfc3dce42eeb61"
+  }
+]
